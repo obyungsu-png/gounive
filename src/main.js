@@ -22,11 +22,12 @@ import './css/novice-modal.css';
 import './css/docs-modal.css';
 import './css/ui.css';
 import './css/stay-calc.css';
+import './css/ai-tutor.css';
 import './css/utilities.css';
 import './css/responsive.css';
 
 import { openPage, showHome, startRouter } from './js/router.js';
-import { toggleMenu, closeMenu, menuGo, openNotices, openMyArea } from './js/menu.js';
+import { toggleMenu, closeMenu, menuGo, openNotices, openMyArea, toggleNavTab } from './js/menu.js';
 import { bannerGo, bannerNext, bannerPrev } from './js/banner.js';
 import { openGuideModal, closeGuideModal, switchGuideTab, openNoviceGuide, closeNoviceGuide, openDocsGuide, closeDocsGuide } from './js/modals.js';
 import { toggleOkFaq, switchInstTab } from './js/ok-pages.js';
@@ -42,11 +43,12 @@ import './js/univ-info.js';
 import './js/cms-entry.js';
 import './js/library.js';
 import './js/search.js';
+import { openAiHelper } from './js/ai-tutor.js';
 import { switchNewsTab, newsMore } from './js/home.js';
 
 Object.assign(window, {
   openPage, showHome,
-  toggleMenu, closeMenu, menuGo, openNotices, openMyArea,
+  toggleMenu, closeMenu, menuGo, openNotices, openMyArea, toggleNavTab,
   bannerGo, bannerNext, bannerPrev,
   openGuideModal, closeGuideModal, switchGuideTab, openNoviceGuide, closeNoviceGuide, openDocsGuide, closeDocsGuide,
   toggleOkFaq, switchInstTab, switchUnivGradeTab,
@@ -54,7 +56,7 @@ Object.assign(window, {
   setAdmType, renderAdmTable, resetAdmFilters,
   loginUser, signupUser, requestPasswordReset, saveNewPassword, logoutUser, withdrawUser, switchPolicyTab,
   setConsultScope, openConsultForm, closeConsultForm, submitConsult,
-  switchNewsTab, newsMore
+  switchNewsTab, newsMore, openAiHelper
 });
 
 startRouter();

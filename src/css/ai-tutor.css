@@ -1,0 +1,197 @@
+/* ===== AI 특례 도우미: 3D 로봇 버튼 + 대화 패널 (src/js/ai-tutor.js) ===== */
+
+/* --- 로봇 (CSS 3D 상자로 만든 그림, 이미지 없음) --- */
+.aibot { position: relative; display: block; }
+.aibot-still { pointer-events: none; }
+.aibot-scene {
+  position: absolute; left: 47%; top: 63%;
+  transform-style: preserve-3d;
+  transform: scale(var(--aibot-scale, 1)) rotateX(-10deg) rotateY(32deg);
+}
+.aibot-part, .aibot-anim, .aibot-cube { position: absolute; transform-style: preserve-3d; }
+.aibot-anim { position: relative; display: block; }
+.aibot-look {
+  position: relative; display: block; transform-style: preserve-3d;
+  transform: rotateY(var(--aibot-yaw, 0deg)) rotateX(var(--aibot-pitch, 9deg));
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.aibot-f { position: absolute; box-sizing: border-box; backface-visibility: hidden; }
+
+.aibot-gray .aibot-ft { background: linear-gradient(180deg, #f2f4f6, #e0e4e9); }
+.aibot-gray .aibot-bk { background: #c9ced5; }
+.aibot-gray .aibot-lf { background: linear-gradient(180deg, #b9c0c9, #9ea6b1); }
+.aibot-gray .aibot-rt { background: #d4d9df; }
+.aibot-gray .aibot-tp { background: #fafbfc; }
+.aibot-gray .aibot-bt { background: #9aa2ad; }
+.aibot-hand .aibot-ft { background: #d3d8df; }
+.aibot-hand .aibot-bk, .aibot-hand .aibot-rt { background: #c2c8d0; }
+.aibot-hand .aibot-lf { background: #a2aab4; }
+.aibot-hand .aibot-tp { background: #eceff3; }
+.aibot-hand .aibot-bt { background: #8f97a3; }
+.aibot-dark .aibot-ft, .aibot-dark .aibot-bk, .aibot-dark .aibot-rt { background: #1f8f85; }
+.aibot-dark .aibot-lf { background: #16756c; }
+.aibot-dark .aibot-tp { background: #2db4a8; }
+.aibot-dark .aibot-bt { background: #12635b; }
+.aibot-laptop .aibot-ft { background: linear-gradient(160deg, #2db4a8, #10806f); }
+.aibot-laptop .aibot-bk { background: #262a31; }
+.aibot-laptop .aibot-lf { background: #16756c; }
+.aibot-laptop .aibot-rt { background: #1f8f85; }
+.aibot-laptop .aibot-tp { background: #858d98; }
+.aibot-laptop .aibot-bt { background: #4a515b; }
+
+.aibot-screen {
+  position: absolute; inset: 12%; border-radius: 18%;
+  background: #14161c; box-shadow: inset 0 0 0 2px #2a2e38;
+  display: flex; align-items: center; justify-content: center; gap: 22%;
+}
+.aibot-eye { width: 16%; aspect-ratio: 1; background: #7fe3d6; transform: rotate(45deg); animation: aibot-blink 4.2s infinite; }
+.aibot-brand {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #fff; font: 800 7px/1 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: -0.15px; white-space: nowrap;
+}
+.aibot-keys { position: absolute; inset: 18% 12%; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
+.aibot-keys i { background: #5d6671; border-radius: 1px; animation: aibot-key 0.6s steps(1) infinite; }
+.aibot-keys i:nth-child(3n) { animation-delay: 0.2s; }
+.aibot-keys i:nth-child(4n) { animation-delay: 0.4s; }
+
+.aibot-handL { animation: aibot-type 0.36s ease-in-out infinite; }
+.aibot-handR { animation: aibot-type 0.36s ease-in-out infinite; animation-delay: 0.18s; }
+.aibot-armL { animation: aibot-arm 0.36s ease-in-out infinite; }
+.aibot-armR { animation: aibot-arm 0.36s ease-in-out infinite; animation-delay: 0.18s; }
+.aibot-head { animation: aibot-bob 1.44s ease-in-out infinite; }
+.aibot-lid { transform: rotateX(-12deg); }
+
+@keyframes aibot-type { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-7px); } }
+@keyframes aibot-arm { 0%, 100% { transform: rotateX(0); } 45% { transform: rotateX(13deg); } }
+@keyframes aibot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes aibot-blink { 0%, 94%, 100% { transform: scaleY(1) rotate(45deg); } 96% { transform: scaleY(0.12) rotate(45deg); } }
+@keyframes aibot-key { 0% { background: #5d6671; } 50% { background: #eef2f7; } }
+
+.aibot-still .aibot-handL, .aibot-still .aibot-handR, .aibot-still .aibot-armL, .aibot-still .aibot-armR,
+.aibot-still .aibot-head, .aibot-still .aibot-eye, .aibot-still .aibot-keys i { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .aibot-look { transition: none; }
+  .aibot-handL, .aibot-handR, .aibot-armL, .aibot-armR, .aibot-head, .aibot-eye, .aibot-keys i { animation: none; }
+}
+
+/* --- 떠 있는 로봇 버튼 (끌어서 옮길 수 있음, 위치는 브라우저에 저장) --- */
+.aibot-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 84px;
+  z-index: 250;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.aibot-btn {
+  width: 62px; height: 62px; padding: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; background: none; border-radius: 12px;
+  transition: transform 0.15s ease;
+  touch-action: none;
+}
+.aibot-btn:hover { transform: translateY(-2px); }
+.aibot-dragging, .aibot-dragging:hover { cursor: grabbing; transform: scale(1.06); }
+.aibot-btn:active { transform: scale(0.96); }
+.aibot-btn:focus-visible { outline: 2px solid #2db4a8; outline-offset: 2px; }
+.aibot-fab-label {
+  font-size: 10px; font-weight: 700; color: #1f8f85; line-height: 1;
+  background: rgba(255,255,255,0.92); padding: 3px 6px; border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08); pointer-events: none; white-space: nowrap;
+}
+.aibot-fab.panel-open { display: none; }
+
+/* --- 대화 패널 (오른쪽에서 열림) --- */
+.aichat-overlay {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.3); z-index: 1100;
+  animation: aichatFade 0.2s ease;
+}
+.aichat-panel {
+  position: fixed; top: 0; right: 0; height: 100%; width: 420px; max-width: 100vw;
+  background: linear-gradient(180deg, #f2fbfa 0%, #ffffff 40%, #f7fefd 100%);
+  z-index: 1101; display: flex; flex-direction: column;
+  box-shadow: -8px 0 30px rgba(16, 128, 111, 0.16);
+  animation: aichatSlide 0.25s ease;
+}
+.aichat-overlay[hidden], .aichat-panel[hidden] { display: none; }
+@keyframes aichatSlide { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes aichatFade { from { opacity: 0; } to { opacity: 1; } }
+
+.aichat-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, rgba(204, 242, 237, 0.95), rgba(226, 247, 244, 0.95));
+  border-bottom: 1px solid rgba(45, 180, 168, 0.3);
+}
+.aichat-title { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #1f2d33; font-size: 16px; min-width: 0; }
+.aichat-title small { font-weight: 600; font-size: 11px; color: #1f8f85; background: #fff; padding: 2px 7px; border-radius: 10px; }
+.aibot-avatar { width: 38px; height: 38px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+.aichat-head-btns { display: flex; gap: 4px; }
+.aichat-icon-btn {
+  width: 34px; height: 34px; border: none; background: none; border-radius: 50%;
+  color: #6b7c8a; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.aichat-icon-btn:hover { background: rgba(255,255,255,0.8); color: #1f8f85; }
+
+.aichat-body { flex: 1; overflow-y: auto; padding: 18px; }
+.aichat-hello { font-size: 22px; font-weight: 800; color: #1f2d33; line-height: 1.35; }
+.aichat-hello em { font-style: normal; color: #1f8f85; }
+.aichat-sub { font-size: 13px; color: #6b7c8a; margin: 8px 0 18px; line-height: 1.6; }
+.aichat-suggest {
+  background: linear-gradient(135deg, rgba(232, 247, 245, 0.95), rgba(240, 251, 250, 0.95));
+  border: 1px solid rgba(45, 180, 168, 0.25); border-radius: 16px; padding: 4px 14px;
+}
+.aichat-suggest button {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  padding: 13px 2px; border: none; border-bottom: 1px solid #e3efed; background: none;
+  font-family: inherit; font-size: 14px; color: #374151; text-align: left; cursor: pointer;
+}
+.aichat-suggest button:last-child { border-bottom: none; }
+.aichat-suggest button:hover { color: #1f8f85; }
+.aichat-suggest button span:last-child { color: #b0c4c1; }
+
+.aichat-msgs { display: flex; flex-direction: column; gap: 14px; }
+.aichat-row { display: flex; gap: 8px; align-items: flex-start; }
+.aichat-row.user { flex-direction: row-reverse; }
+.aichat-ava { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.aichat-row.user .aichat-ava { border-radius: 50%; background: #e5e7eb; color: #6b7280; font-size: 13px; }
+.aichat-bubble {
+  max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.6;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.aichat-row.user .aichat-bubble { background: #2db4a8; color: #fff; border-bottom-right-radius: 3px; white-space: pre-wrap; }
+.aichat-row.ai .aichat-bubble { background: #f1f5f4; color: #1f2937; border-bottom-left-radius: 3px; }
+.aichat-bubble p { margin: 4px 0; }
+.aichat-bubble ul, .aichat-bubble ol { margin: 4px 0; padding-left: 20px; }
+.aichat-bubble li { margin: 2px 0; }
+.aichat-bubble strong { color: #0f5f57; }
+.aichat-bubble a { color: #1f8f85; font-weight: 600; text-decoration: underline; }
+.aichat-bubble.error { background: #fff4f2; color: #b3412f; }
+.aichat-dots { display: inline-flex; gap: 4px; padding: 4px 0; }
+.aichat-dots span { width: 6px; height: 6px; border-radius: 50%; background: #9aa8b2; animation: aichatDot 1s infinite ease-in-out; }
+.aichat-dots span:nth-child(2) { animation-delay: 0.15s; }
+.aichat-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes aichatDot { 0%, 80%, 100% { transform: translateY(0); opacity: 0.5; } 40% { transform: translateY(-4px); opacity: 1; } }
+
+.aichat-foot { padding: 10px 12px 12px; border-top: 1px solid rgba(45, 180, 168, 0.25); background: rgba(255,255,255,0.92); }
+.aichat-form { display: flex; gap: 8px; align-items: flex-end; }
+.aichat-form textarea {
+  flex: 1; resize: none; max-height: 120px; min-height: 42px; padding: 10px 12px;
+  border: 1px solid #cfe6e3; border-radius: 12px; font-family: inherit; font-size: 14px; line-height: 1.45;
+  outline: none; background: #fff;
+}
+.aichat-form textarea:focus { border-color: #2db4a8; box-shadow: 0 0 0 3px rgba(45,180,168,0.15); }
+.aichat-send {
+  width: 42px; height: 42px; border: none; border-radius: 12px; background: #2db4a8; color: #fff;
+  font-size: 16px; cursor: pointer; flex-shrink: 0;
+}
+.aichat-send:disabled { background: #b8dcd8; cursor: default; }
+.aichat-note { font-size: 11px; color: #9aa8b2; margin-top: 6px; text-align: center; }
+
+@media (max-width: 900px) {
+  .aibot-fab { right: 10px; bottom: 116px; }
+  .aichat-panel { width: 100vw; }
+}

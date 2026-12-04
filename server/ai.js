@@ -55,7 +55,7 @@ async function relatedData(update, gh) {
 
 /* 클라이언트 만들기. ANTHROPIC_BASE_URL을 넣으면 그 주소(중계 서버 등)로 보냄.
    중계 서버는 인증 방식이 제각각이라 x-api-key와 Authorization: Bearer를 함께 보낸다. */
-async function makeClient(env, fetchImpl) {
+export async function makeClient(env, fetchImpl) {
   const { default: Anthropic } = await import('@anthropic-ai/sdk');
   // 복사·붙여넣기 실수 점검: 앞뒤 공백은 지우고, 키에 한글·공백·따옴표가 섞이면 요청 전에 알려 줌 (키 값은 화면에 보이지 않음)
   const key = String(env.ANTHROPIC_API_KEY || '').trim();
@@ -82,7 +82,7 @@ async function makeClient(env, fetchImpl) {
 }
 
 /* SDK 오류 → 운영자가 할 일을 알려 주는 한국어 메시지 */
-function friendly(Anthropic, e, via) {
+export function friendly(Anthropic, e, via) {
   if (e instanceof Anthropic.AuthenticationError) return Object.assign(new Error(`AI 키가 거부되었습니다 (${via}). Vercel의 ANTHROPIC_API_KEY를 확인해 주세요.`), { status: 502 });
   if (e instanceof Anthropic.PermissionDeniedError) return Object.assign(new Error(`AI 키에 이 기능을 쓸 권한이 없습니다 (${via}).`), { status: 502 });
   if (e instanceof Anthropic.NotFoundError) return Object.assign(new Error(`AI 모델이나 주소를 찾을 수 없습니다 (${via}). ANTHROPIC_MODEL·ANTHROPIC_BASE_URL을 확인해 주세요.`), { status: 502 });

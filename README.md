@@ -128,6 +128,16 @@ Supabase 값이 **없으면 데모 모드**(이 브라우저에만 저장), **�
 
 서버 함수는 서울 리전(`icn1`)에서 실행되며 한 번에 최대 60초입니다. 참조 사이트 확인은 화면에서 6곳씩 나눠 요청합니다.
 
+## AI 특례 도우미 (모든 화면 오른쪽 아래 로봇)
+
+로봇을 누르면 오른쪽에서 대화 패널이 열리고, 방문자가 특례 입시 질문을 하면 Claude가 답합니다.
+- 화면: `src/js/ai-tutor.js` · `src/css/ai-tutor.css` (로봇은 끌어서 옮길 수 있고, 더블클릭하면 원래 자리)
+- 서버: `api/chat.js` → `server/chat.js`. 2027 특례전형 데이터(`src/data/teukrye-admissions.json`)를 함께 보내 근거 있는 내용만 답하고, 관련 화면 링크(예: `#/stay`)를 안내
+- 위 CMS와 같은 `ANTHROPIC_API_KEY` · `ANTHROPIC_BASE_URL`을 씀. 키가 없으면 "아직 설정되지 않았습니다" 안내만 표시
+- 모델: `ANTHROPIC_CHAT_MODEL` → `ANTHROPIC_MODEL` → 기본 `claude-sonnet-5-5` 순서
+- 공개 기능이라 대화 20턴·질문 1,500자·답변 1,500토큰으로 제한. 사용량 한도는 Anthropic 콘솔에서 따로 걸어 두는 것을 권장
+- `npm run dev`에서는 /api 서버 함수가 없어 "배포된 사이트에서만 동작" 안내가 나옴 (Vercel 배포 또는 `vercel dev`로 확인)
+
 ## 데이터 (src/data)
 
 | 파일 | 내용 | 출처 |

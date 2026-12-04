@@ -18,11 +18,15 @@
   .search-box { order: 3; flex: 1 1 100%; }
   .search-box input { padding: 10px 44px 10px 16px; font-size: 14px; }
 
-  /* 아이콘 내비 */
+  /* 상단 탭: 옆으로 밀어서 보기, 드롭다운은 탭 아래에 고정 */
   .icon-nav { padding: 8px 12px; }
-  .nav-hamburger, .icon-circle { width: 44px; height: 44px; font-size: 18px; }
-  .icon-nav-item { min-width: 68px; padding: 4px 4px; gap: 6px; }
-  .icon-nav-item .nav-label { font-size: 11px; }
+  .nav-hamburger { width: 44px; height: 44px; margin-right: 8px; }
+  button.nav-hamburger { margin-right: 8px; }
+  .icon-nav-scroll { overflow-x: auto; scrollbar-width: none; gap: 0; }
+  .icon-nav-scroll::-webkit-scrollbar { display: none; }
+  .nav-tab { position: static; }
+  .nav-tab-btn { padding: 9px 12px; font-size: 14px; gap: 6px; }
+  .nav-dropdown { position: fixed; left: 12px; right: 12px; top: auto; min-width: 0; }
   .nav-util { display: none; }
 
   /* 메인 레이아웃: 사이드 컬럼을 아래로 */

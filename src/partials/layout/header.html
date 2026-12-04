@@ -8,59 +8,49 @@
   <div class="top-links" id="topLinks"></div>
 </header>
 
-<!-- ICON NAVIGATION -->
+<!-- TOP NAVIGATION: 아이콘+글자 탭 7개 (▾ 탭은 드롭다운) -->
 <nav class="icon-nav" aria-label="주요 메뉴">
   <button type="button" class="nav-hamburger" id="menuBtn" onclick="toggleMenu()" aria-label="전체메뉴 열기" aria-expanded="false" aria-controls="menuOverlay">
-    <i class="fas fa-bars" aria-hidden="true"></i>
+    <span></span><span></span><span></span>
   </button>
   <div class="icon-nav-scroll">
-    <button type="button" class="icon-nav-item" onclick="openPage('systemOverlay')">
-      <div class="icon-circle" aria-hidden="true"><i class="fas fa-passport"></i></div>
-      <span class="nav-label">특례자격</span>
-    </button>
-    <button type="button" class="icon-nav-item" onclick="openPage('stayOverlay')">
-      <div class="icon-circle" aria-hidden="true"><i class="fas fa-calculator"></i></div>
-      <span class="nav-label">체류계산</span>
-    </button>
-    <button type="button" class="icon-nav-item" onclick="openPage('univOverlay')">
-      <div class="icon-circle" aria-hidden="true"><i class="fas fa-university"></i></div>
-      <span class="nav-label">대학별특례</span>
-    </button>
-    <button type="button" class="icon-nav-item" onclick="openPage('admOverlay')">
-      <div class="icon-circle" aria-hidden="true"><i class="fas fa-file-alt"></i></div>
-      <span class="nav-label">특례전형</span>
-    </button>
-    <button type="button" class="icon-nav-item" onclick="openPage('univGradeOverlay')">
-      <div class="icon-circle" aria-hidden="true"><i class="fas fa-chart-pie"></i></div>
-      <span class="nav-label">대학성적분석</span>
-    </button>
-    <button type="button" class="icon-nav-item" onclick="openPage('gradeOverlay')">
-      <div class="icon-circle" aria-hidden="true"><i class="fas fa-chart-bar"></i></div>
-      <span class="nav-label">해외성적입력</span>
-    </button>
-    <button type="button" class="icon-nav-item" onclick="openProgram(0)">
-      <div class="icon-circle" aria-hidden="true"><i class="fas fa-route"></i></div>
-      <span class="nav-label">특례준비</span>
-    </button>
-    <button type="button" class="icon-nav-item" onclick="openPage('dataOverlay')">
-      <div class="icon-circle" aria-hidden="true"><i class="fas fa-database"></i></div>
-      <span class="nav-label">자료실</span>
-    </button>
-    <button type="button" class="icon-nav-item" onclick="openPage('consultOverlay')">
-      <div class="icon-circle" aria-hidden="true"><i class="fas fa-comments"></i></div>
-      <span class="nav-label">입시상담</span>
-    </button>
-    <button type="button" class="icon-nav-item" onclick="openProgram(2)">
-      <div class="icon-circle" aria-hidden="true"><i class="fas fa-calendar-alt"></i></div>
-      <span class="nav-label">특례일정</span>
-    </button>
-    <button type="button" class="icon-nav-item" onclick="openPage('instOverlay')">
-      <div class="icon-circle" aria-hidden="true"><i class="fas fa-school"></i></div>
-      <span class="nav-label">재외교육기관</span>
-    </button>
+    <div class="nav-tab">
+      <button type="button" class="nav-tab-btn" onclick="toggleNavTab(this)" aria-haspopup="true" aria-expanded="false"><i class="fas fa-passport" aria-hidden="true"></i>특례자격<i class="fas fa-chevron-down chev" aria-hidden="true"></i></button>
+      <div class="nav-dropdown"><div class="nav-dropdown-inner">
+        <button type="button" onclick="openPage('systemOverlay')"><i class="fas fa-user-check" aria-hidden="true"></i>특례자격 안내</button>
+        <button type="button" onclick="openPage('stayOverlay')"><i class="fas fa-calculator" aria-hidden="true"></i>체류기간 계산</button>
+      </div></div>
+    </div>
+    <div class="nav-tab">
+      <button type="button" class="nav-tab-btn" onclick="toggleNavTab(this)" aria-haspopup="true" aria-expanded="false"><i class="fas fa-university" aria-hidden="true"></i>대학·전형<i class="fas fa-chevron-down chev" aria-hidden="true"></i></button>
+      <div class="nav-dropdown"><div class="nav-dropdown-inner">
+        <button type="button" onclick="openPage('univOverlay')"><i class="fas fa-university" aria-hidden="true"></i>대학별 특례</button>
+        <button type="button" onclick="openPage('admOverlay')"><i class="fas fa-file-alt" aria-hidden="true"></i>특례전형</button>
+        <button type="button" onclick="openProgram(2)"><i class="fas fa-calendar-alt" aria-hidden="true"></i>특례일정</button>
+      </div></div>
+    </div>
+    <div class="nav-tab">
+      <button type="button" class="nav-tab-btn" onclick="toggleNavTab(this)" aria-haspopup="true" aria-expanded="false"><i class="fas fa-chart-pie" aria-hidden="true"></i>성적분석<i class="fas fa-chevron-down chev" aria-hidden="true"></i></button>
+      <div class="nav-dropdown"><div class="nav-dropdown-inner">
+        <button type="button" onclick="openPage('univGradeOverlay')"><i class="fas fa-chart-pie" aria-hidden="true"></i>대학성적분석</button>
+        <button type="button" onclick="openPage('gradeOverlay')"><i class="fas fa-chart-bar" aria-hidden="true"></i>해외성적입력</button>
+      </div></div>
+    </div>
+    <div class="nav-tab">
+      <button type="button" class="nav-tab-btn" onclick="openProgram(0)"><i class="fas fa-route" aria-hidden="true"></i>특례준비</button>
+    </div>
+    <div class="nav-tab">
+      <button type="button" class="nav-tab-btn" onclick="openPage('dataOverlay')"><i class="fas fa-database" aria-hidden="true"></i>자료실</button>
+    </div>
+    <div class="nav-tab">
+      <button type="button" class="nav-tab-btn" onclick="openPage('consultOverlay')"><i class="fas fa-comments" aria-hidden="true"></i>입시상담</button>
+    </div>
+    <div class="nav-tab">
+      <button type="button" class="nav-tab-btn" onclick="openPage('instOverlay')"><i class="fas fa-school" aria-hidden="true"></i>재외교육기관</button>
+    </div>
   </div>
   <div class="nav-util">
-    <button type="button" class="icon-circle" onclick="openNotices()" aria-label="공지사항"><i class="fas fa-bell" aria-hidden="true"></i></button>
-    <button type="button" class="icon-circle" onclick="openMyArea()" aria-label="로그인 / 마이페이지"><i class="fas fa-user" aria-hidden="true"></i></button>
+    <button type="button" class="util-btn" onclick="openNotices()" aria-label="공지사항"><i class="fas fa-bell" aria-hidden="true"></i></button>
+    <button type="button" class="util-btn" onclick="openMyArea()" aria-label="로그인 / 마이페이지"><i class="fas fa-user" aria-hidden="true"></i></button>
   </div>
 </nav>

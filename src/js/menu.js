@@ -37,3 +37,25 @@ export function openMyArea() {
   if (Store.getUser()) openPage('gradeOverlay');
   else navigate('#/login/signin');
 }
+
+/* ===== 상단 탭 드롭다운 (클릭·터치로 열고 닫기, 마우스는 hover로도 열림) ===== */
+function closeNavTabs(except) {
+  document.querySelectorAll('.nav-tab.open').forEach(t => {
+    if (t === except) return;
+    t.classList.remove('open');
+    t.querySelector('.nav-tab-btn')?.setAttribute('aria-expanded', 'false');
+  });
+}
+
+export function toggleNavTab(btn) {
+  const tab = btn.closest('.nav-tab');
+  const open = !tab.classList.contains('open');
+  closeNavTabs(tab);
+  tab.classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', String(open));
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-tab') || e.target.closest('.nav-dropdown button')) closeNavTabs();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNavTabs(); });

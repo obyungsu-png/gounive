@@ -10,6 +10,6 @@
     "api/chat.js": { "maxDuration": 60 }
   },
   "git": {
-    "deploymentEnabled": { "cms-state": false }
+    "deploymentEnabled": { "main": true, "**": false }
   }
 }

@@ -30,7 +30,7 @@ import './css/responsive.css';
 import { openPage, showHome, startRouter } from './js/router.js';
 import { toggleMenu, closeMenu, menuGo, openNotices, openMyArea, toggleNavTab } from './js/menu.js';
 import { bannerGo, bannerNext, bannerPrev } from './js/banner.js';
-import { openGuideModal, closeGuideModal, switchGuideTab, openNoviceGuide, closeNoviceGuide, openDocsGuide, closeDocsGuide } from './js/modals.js';
+import { openGuideModal, closeGuideModal, openNoviceGuide, closeNoviceGuide, openDocsGuide, closeDocsGuide } from './js/modals.js';
 import { switchInstTab } from './js/ok-pages.js';
 import { switchUnivGradeTab } from './js/univ-grade.js';
 import { openProgram, switchProgramTab, resetChecklist } from './js/program.js';
@@ -59,7 +59,7 @@ Object.assign(window, {
   openPage, showHome,
   toggleMenu, closeMenu, menuGo, openNotices, openMyArea, toggleNavTab,
   bannerGo, bannerNext, bannerPrev,
-  openGuideModal, closeGuideModal, switchGuideTab, openNoviceGuide, closeNoviceGuide, openDocsGuide, closeDocsGuide,
+  openGuideModal, closeGuideModal, openNoviceGuide, closeNoviceGuide, openDocsGuide, closeDocsGuide,
   switchInstTab, switchUnivGradeTab,
   openProgram, switchProgramTab, resetChecklist, resetOverseasGrades,
   setAdmType, renderAdmTable, resetAdmFilters,

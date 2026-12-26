@@ -10,7 +10,7 @@ export const LINK_CHOICES = [
   ['#/prepare/schedule', '특례 일정'], ['#/prepare/checklist', '체크리스트'], ['#/prepare/glossary', '용어사전'],
   ['#/library', '자료실'], ['#/consult', '입시상담 (자주 묻는 질문)'], ['#/institutions/schools', '한국학교'], ['#/institutions/centers', '한국교육원'],
   ['#/return', '귀국학생 편입학'], ['#/en', 'English Guide'], ['#/policy/privacy', '개인정보처리방침'],
-  ['action:docs', '서류준비 가이드 (안내창)'], ['action:guide', '자격요건 입력 가이드 (안내창)'], ['action:novice', '초보자 가이드 (안내창)'], ['action:consult', '상담 신청 (안내창)']
+  ['action:docs', '서류준비 가이드 (안내창)'], ['action:guide', '자격요건 가이드 (안내창)'], ['action:novice', '초보자 가이드 (안내창)'], ['action:consult', '상담 신청 (안내창)']
 ];
 
 const BANNER_THEMES = [['1', '1 파랑'], ['2', '2 하늘'], ['3', '3 노랑'], ['4', '4 연노랑'], ['5', '5 남색(어두움)'], ['6', '6 흰색'], ['7', '7 연보라']];
@@ -226,7 +226,7 @@ export const COLLECTIONS = [
       { key: 'charts', label: '막대그래프 (선택)', type: 'list', fields: [{ key: 'title', label: '제목', type: 'text' }, { key: 'unit', label: '단위', type: 'text' }, { key: 'items', label: '이름|숫자|설명 (한 줄에 하나씩)', type: 'textarea', rows: 5 }], blank: () => ({ title: '', unit: '명', items: '' }) },
       { key: 'sections', label: '본문 묶음', type: 'list', fields: [{ key: 'title', label: '소제목', type: 'text' }, { key: 'body', label: '설명 문단 (선택)', type: 'textarea', rows: 3 }, { key: 'table', label: '표 (선택, 한 줄이 한 행 · 칸은 | 로 나눔 · 첫 줄은 제목)', type: 'textarea', rows: 5 }, { key: 'text', label: '목록 (선택, 한 줄에 하나씩)', type: 'textarea', rows: 5 }, { key: 'kind', label: '목록 모양', type: 'select', options: [['', '점 목록'], ['check', '점검표']] }, { key: 'refs', label: '근거 출처 번호 (예: 1,2)', type: 'text' }], blank: () => ({ title: '', body: '', table: '', text: '', kind: '', refs: '' }) },
       { key: 'sources', label: '출처 (대학 원문)', type: 'list', fields: [{ key: 'title', label: '자료 이름', type: 'text' }, { key: 'url', label: '주소', type: 'url' }, { key: 'pages', label: '확인한 쪽수', type: 'text' }], blank: () => ({ title: '', url: '', pages: '' }) },
-      { key: 'news', label: '같은 주제의 eduinfo 기사 주소 (한 줄에 하나씩, 많이 본 순위 계산용)', type: 'textarea', rows: 2 }
+      { key: 'news', label: '같은 주제의 eduinfo 기사 주소 (한 줄에 하나씩, 9월 입학 화면의 기사 연결용)', type: 'textarea', rows: 2 }
     ] },
 
   /* ---------- 2028 미리보기 ---------- */
@@ -323,6 +323,6 @@ export const PAGE_FILES = [
   ['src/partials/pages/consult.html', '입시상담'], ['src/partials/pages/en.html', 'English Guide'],
   ['src/partials/pages/policy.html', '개인정보처리방침·이용약관'], ['src/partials/pages/login.html', '로그인·회원가입'],
   ['src/partials/layout/header.html', '상단 메뉴'], ['src/partials/layout/menu.html', '전체메뉴'], ['src/partials/layout/footer.html', '하단(푸터)'],
-  ['src/partials/modals/qualification-guide.html', '자격요건 입력 가이드 (안내창)'], ['src/partials/modals/novice-guide.html', '초보자 가이드 (안내창)'],
+  ['src/partials/modals/qualification-guide.html', '자격요건 가이드 (안내창)'], ['src/partials/modals/novice-guide.html', '초보자 가이드 (안내창)'],
   ['src/partials/modals/docs-guide.html', '서류준비 가이드 (안내창)'], ['src/partials/modals/consult-form.html', '질문하기 (안내창)'], ['src/partials/modals/wechat.html', '위챗 상담 신청 (안내창)']
 ];

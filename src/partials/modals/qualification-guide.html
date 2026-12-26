@@ -1,142 +1,40 @@
 <div class="guide-modal-overlay" id="guideModalOverlay" onclick="if(event.target===this)closeGuideModal()">
-  <div class="guide-modal-box">
+  <div class="guide-modal-box" role="dialog" aria-label="재외국민 자격요건 가이드">
     <div class="guide-modal-header">
       재외국민 자격요건 가이드
       <button class="guide-modal-close" onclick="closeGuideModal()" aria-label="닫기"><i class="fas fa-times"></i></button>
     </div>
-
-    <div class="guide-tabs-row">
-      <button class="guide-tab-btn active" onclick="switchGuideTab(this, 0)">재외국민 자격요건 입력 가이드</button>
-      <button class="guide-tab-btn" onclick="switchGuideTab(this, 1)">해외체류기간 입력 가이드</button>
-      <button class="guide-tab-btn" onclick="switchGuideTab(this, 2)">학력증빙서류 OCR 입력 가이드</button>
-      <button class="guide-tab-btn" onclick="switchGuideTab(this, 3)">해외학교 성적 입력 가이드</button>
-      <button class="guide-tab-btn guide-tab-full" onclick="switchGuideTab(this, 4)">서류 HTML 입력 가이드</button>
-    </div>
-
-    <div class="guide-section" id="guideContent">
-      <h2>재외국민 자격요건 입력 가이드</h2>
-
-      <div class="guide-method-title"><i class="fas fa-play-circle"></i> 방법1) 자격요건 직접입력 방법</div>
-
-      <div class="guide-illustration">
-        <div class="guide-illust-left">
-          <div class="guide-illust-marker guide-arrow-pos">1</div>
-          <div class="guide-illust-header ml-40">학년별 자격요건 입력</div>
-          <div class="guide-illust-row"><span>1학년 1학기 입력</span><span>›</span></div>
-          <div class="guide-illust-row"><span>1학년 2학기 입력</span><span>›</span></div>
-          <div class="guide-illust-row"><span>2학년 1학기 입력</span><span>›</span></div>
-          <div class="guide-illust-row"><span>2학년 2학기 입력</span><span>›</span></div>
-          <div class="guide-illust-row"><span>3학년 1학기 입력</span><span>›</span></div>
-          <div class="guide-illust-row"><span>해외체류기간 입력</span><span>›</span></div>
-          <div class="guide-illust-row"><span>학력증빙서류 업로드</span><span>›</span></div>
-        </div>
-        <div class="guide-illust-arrow"><i class="fas fa-arrow-right"></i></div>
-        <div class="guide-illust-right">
-          <div class="guide-illust-header">재외국민 자격요건 입력</div>
-          <div class="fs-11 text-gray mb-8">학기와 학년도를 선택해주세요.</div>
-          <div class="d-flex gap-6 mb-10">
-            <select class="mini-input"><option>1학년 1학기</option></select>
-            <select class="mini-input"><option>2024학년도</option></select>
-          </div>
-          <table class="guide-mini-table">
-            <thead><tr><th>번호</th><th>국가</th><th>학교명</th><th>기간</th></tr></thead>
-            <tbody><tr><td>1</td><td>미국</td><td>...School</td><td>2년</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="guide-step">
-        <span class="guide-step-num">01</span>
-        <span class="guide-step-text">입력 버튼 클릭</span>
-        <div class="guide-step-desc">재외국민 전형 지원에 필요한 학기별 학력사항을 입력하기 위해 좌측 메뉴에서 해당 학기의 '입력' 버튼을 클릭합니다.</div>
-      </div>
-
-      <div class="guide-form-demo">
-        <h3>재외국민 자격요건 입력 <span class="close-x">✕</span></h3>
-        <div class="text-red fs-12 mb-14">
-          <i class="fas fa-exclamation-circle"></i> 입력이 안되거나 정보가 충분하지 않은 경우 다른 자료를 참조하게 되므로 정확도가 떨어집니다.
-        </div>
-        <div class="guide-form-row">
-          <select><option>1학년 1학기 ▾</option></select>
-          <select><option>2024학년도(현재 고3) ▾</option></select>
-          <div class="right-btn">
-            <button>자격요건 양식 다운로드 ⬇</button>
-            <button>입력한 자격요건 업로드 ⬆</button>
-            <button>입력한 자격요건 다운로드 ⬇</button>
-          </div>
-        </div>
-        <div class="guide-form-row">
-          <button class="add-btn">여러 항목 추가하기</button>
-          <div class="right-btn">
-            <button>수정</button>
-            <button>삭제</button>
-            <button class="plus-btn">+</button>
-          </div>
-        </div>
-        <table class="guide-mini-table">
-          <thead>
-            <tr>
-              <th>☐</th><th>번호</th><th>구분</th><th>국가</th><th>학교명</th>
-              <th>재학기간</th><th>학년</th><th>증빙서류</th><th>비고</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><input type="checkbox"></td>
-              <td>1</td>
-              <td><select><option>해외학교</option></select></td>
-              <td><select><option>미국</option></select></td>
-              <td><input type="text" placeholder="학교명"></td>
-              <td><input type="text" placeholder="YYYY-MM"></td>
-              <td><input type="text" placeholder="학년"></td>
-              <td><select><option>제출</option></select></td>
-              <td><input type="text"></td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="guide-action-row">
-          <button class="guide-cancel">취소</button>
-          <button class="guide-save">저장</button>
-        </div>
-      </div>
-
-      <div class="guide-step">
-        <span class="guide-step-num">02</span>
-        <span class="guide-step-text">자격요건 정보 입력</span>
-        <div class="guide-step-desc">팝업창에서 해외 재학 국가, 학교명, 재학기간, 학년 등 재외국민 자격요건에 필요한 정보를 입력합니다. 여러 학교에 다닌 경우 우측 <strong>＋</strong> 버튼을 눌러 항목을 추가할 수 있습니다.</div>
-      </div>
-
-      <div class="guide-step">
-        <span class="guide-step-num">03</span>
-        <span class="guide-step-text">증빙서류 첨부 및 저장</span>
-        <div class="guide-step-desc">각 항목에 대한 증빙서류(재학증명서, 성적증명서 등)를 첨부한 후 <strong>저장</strong> 버튼을 클릭하면 입력이 완료됩니다.</div>
-      </div>
-
-      <div class="guide-tip">
-        <i class="fas fa-lightbulb"></i>
-        <div>
-          <strong>TIP.</strong> 재외국민 전형 지원자격은 대학별로 상이할 수 있습니다.<br>
-          해외체류기간 산정 기준(학생/부모 동반 등)을 반드시 확인 후 입력해주세요.<br>
-          입력한 자격요건은 <strong>입력한 자격요건 다운로드</strong> 버튼으로 백업할 수 있습니다.
-        </div>
-      </div>
-
-      <div class="guide-method-title"><i class="fas fa-play-circle"></i> 방법2) 양식 다운로드 후 일괄 업로드</div>
-      <div class="guide-step">
-        <span class="guide-step-num">01</span>
-        <span class="guide-step-text">자격요건 양식 다운로드</span>
-        <div class="guide-step-desc">우측 상단의 <strong>자격요건 양식 다운로드</strong> 버튼을 클릭해 Excel 양식을 받습니다.</div>
-      </div>
-      <div class="guide-step">
-        <span class="guide-step-num">02</span>
-        <span class="guide-step-text">양식 작성</span>
-        <div class="guide-step-desc">Excel 파일에 학교명, 국가, 재학기간, 학년 등을 양식에 맞추어 작성합니다.</div>
-      </div>
-      <div class="guide-step">
-        <span class="guide-step-num">03</span>
-        <span class="guide-step-text">파일 업로드</span>
-        <div class="guide-step-desc"><strong>입력한 자격요건 업로드</strong> 버튼으로 작성한 Excel 파일을 업로드하면 자동으로 입력이 완료됩니다.</div>
-      </div>
+    <div class="gd-body">
+      <p class="gd-date">2026. 12. 26. 기준</p>
+      <p class="gd-lead">해외에서 어떤 학년을 보냈는지에 따라 쓸 수 있는 전형이 정해집니다. 아래 순서대로 확인하세요.</p>
+      <h2>1. 어느 전형에 해당하나</h2>
+      <div class="art-table"><table><thead><tr><th scope="col">항목</th><th scope="col">3년 특례</th><th scope="col">12년 특례</th></tr></thead><tbody>
+        <tr><th scope="row">학생 재학</th><td>고교 1개 학년을 포함해 중·고교 3개 학년 이상</td><td>초·중·고 전 과정</td></tr>
+        <tr><th scope="row">학생 체류</th><td>1년마다 4분의 3 이상</td><td>대학마다 정한 기준</td></tr>
+        <tr><th scope="row">부모 근무</th><td>한 명 이상이 통산 3년(1,095일) 이상</td><td>조건 없음</td></tr>
+        <tr><th scope="row">부모 체류</th><td>근무자와 배우자 모두 1년마다 3분의 2 이상</td><td>조건 없음</td></tr>
+        <tr><th scope="row">수시 6회</th><td>횟수에 들어감</td><td>횟수에서 빠짐</td></tr>
+      </tbody></table></div>
+      <p class="ok-note">둘 다 안 되면 해외고 전형이나 일반 수시를 살펴보세요. 부모와 학생이 모두 외국 국적이면 외국인 전형 대상입니다.</p>
+      <h2>2. 체류일을 계산할 때</h2>
+      <ul class="ok-list">
+        <li>출입국사실증명서를 옆에 두고 날짜를 넣으세요. 학생과 부모 모두 필요합니다.</li>
+        <li>1년은 학기가 시작한 날부터 다음 해 같은 학기 시작 전날까지입니다. 학기 중간에 편입했다면 편입한 날부터 셉니다.</li>
+        <li>한국에 들어온 날과 나간 날을 세는 법이 대학마다 다릅니다. 2027학년도에 고려대·성균관대·경희대는 출국일만, 한양대·한양대 ERICA는 입국일만 해외 체류일로 봤습니다.</li>
+      </ul>
+      <h2>3. 인정되지 않는 기간</h2>
+      <ul class="ok-list">
+        <li>부모의 유학·연수·출장 기간은 근무 기간에 들어가지 않습니다.</li>
+        <li>부모가 근무하지 않는 나라의 학교에 다닌 기간은 3년 특례에서 인정되지 않습니다.</li>
+        <li>국내 외국인학교, 검정고시, 홈스쿨링, 온라인 학교, 어학원은 인정되지 않습니다.</li>
+      </ul>
+      <h2>4. 사이트에서 확인하는 순서</h2>
+      <ul class="ok-list">
+        <li><strong>체류기간 계산기</strong>에 학년과 한국 방문 기록을 넣습니다. 학년별로 기준을 채웠는지 나옵니다.</li>
+        <li><strong>대학별 특례 정보</strong>에서 지원할 대학의 전형방법과 일정을 비교합니다.</li>
+        <li>기준에 가까스로 걸리거나 부모 상황이 특별하면 대학 입학처에 먼저 물어보세요. 최종 판단은 대학이 합니다.</li>
+      </ul>
+      <div class="gd-links"><a class="ok-btn" href="#/stay" onclick="closeGuideModal()">체류기간 계산하기</a><a class="ok-btn line" href="#/eligibility" onclick="closeGuideModal()">제도 자세히 보기</a><a class="ok-btn line" href="#/universities" onclick="closeGuideModal()">대학별 특례 정보</a><a class="ok-btn line" href="#/overseas-high" onclick="closeGuideModal()">해외고 전형</a></div>
     </div>
   </div>
 </div>

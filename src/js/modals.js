@@ -9,18 +9,6 @@ export function closeGuideModal() {
   document.getElementById('guideModalOverlay').classList.remove('open');
   document.body.style.overflow = '';
 }
-export function switchGuideTab(btn, idx) {
-  document.querySelectorAll('.guide-tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const titles = [
-    '재외국민 자격요건 입력 가이드',
-    '해외체류기간 입력 가이드',
-    '학력증빙서류 OCR 입력 가이드',
-    '해외학교 성적 입력 가이드',
-    '서류 HTML 입력 가이드'
-  ];
-  document.querySelector('#guideContent h2').textContent = titles[idx];
-}
 
 /* ===== 초보자 가이드 모달 ===== */
 export function openNoviceGuide() {

@@ -153,7 +153,7 @@ Supabase 값이 **없으면 데모 모드**(이 브라우저에만 저장), **�
 ### 입시뉴스와 9월 입학
 
 - 입시뉴스: `src/data/news-articles.json` (홈, `#/news`, `#/news/기사id`, CMS에서 편집). 대학 원문을 직접 정리한 우리 기사이며 바깥 뉴스로 연결하지 않습니다. 쓰는 법은 `docs/UPDATE.md` 6번.
-- 많이 본 뉴스: `api/popular.js` → `server/popular.js`가 eduinfo.co.kr 첫 화면의 순위를 읽고(30분 저장), 같은 주제의 우리 기사로 바꿔 보여 줍니다. 읽지 못하거나 맞는 기사가 모자라면 목록 순서대로 채웁니다.
+- 많이 본 뉴스: 기사를 열면 `src/js/article-views.js`가 Supabase에 기사별 횟수만 더하고, 최근 30일 순위를 보여 줍니다. 모두 합쳐 50번, 기사 5개 이상 읽히기 전에는 `src/js/news-feed.js`의 `RECOMMENDED`를 '추천 뉴스'로 보여 줍니다.
 - 2028 미리보기: `src/data/plan-2028.json` (`#/plan2028`, CMS에서 편집).
 - 자료를 새로 고칠 때는 **[docs/UPDATE.md](docs/UPDATE.md)** 의 공식 사이트 목록과 순서를 따르세요.
 - 9월 입학: `src/data/september-admissions.json` (`#/september`, CMS에서 편집). `start`·`end`가 있는 확정 일정만 D-day와 홈의 '9월 입학 접수'에 나옵니다. 요강이 새로 나오면 `작년 일정` 행을 `2027 확정`으로 바꾸고 날짜를 넣으세요.

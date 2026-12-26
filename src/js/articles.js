@@ -3,6 +3,7 @@
 import articles from '../data/news-articles.json';
 import { escapeHtml } from './ui.js';
 import { onRouteEnter } from './router.js';
+import { countView } from './article-views.js';
 
 export { articles };
 const $ = id => document.getElementById(id);
@@ -93,5 +94,6 @@ onRouteEnter('articleOverlay', id => {
   $('artCrumb').textContent = a ? a.univ : '기사';
   $('artOthers').innerHTML = articles.filter(x => x !== a).slice(0, 8).map(x => `<li><a href="${escapeHtml(hashOf(x))}"><span>${escapeHtml(x.title)}</span></a></li>`).join('');
   window.scrollTo(0, 0);
+  if (a) countView(a.id);
   return a && a.title;
 });

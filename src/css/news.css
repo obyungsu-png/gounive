@@ -260,3 +260,17 @@
 @media (max-width: 760px) { .st-card { grid-template-columns: minmax(0, 1fr); padding: 16px; } }
 /* 탭이 종 아이콘과 겹치지 않게 (1280px 안팎) */
 @media (min-width: 1181px) and (max-width: 1400px) { .nav-tab-btn { padding: 11px 11px; font-size: 15px; gap: 7px; } }
+/* 가이드 창 (자격요건 · 초보자 · 서류) */
+.gd-body { padding: 20px 26px 28px; word-break: keep-all; }
+.gd-body h2 { margin: 26px 0 10px; font-size: 17px; color: #222; }
+.gd-date { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: #17756c; }
+.gd-lead { margin: 0 0 4px; font-size: 15px; line-height: 1.7; color: #444; }
+.gd-body .ok-list { margin-top: 12px; }
+.gd-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.gd-step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; padding: 18px 0; border-bottom: 1px solid #e8edef; }
+.gd-step > b { display: grid; place-items: center; width: 34px; height: 34px; color: #fff; background: #1f8a80; border-radius: 50%; }
+.gd-step h3 { margin: 4px 0 6px; font-size: 16px; color: #222; }
+.gd-step p { margin: 0; font-size: 14px; line-height: 1.7; color: #555; }
+.gd-step .gd-links { margin-top: 10px; }
+.pg-now { margin-bottom: 20px; }
+@media (max-width: 600px) { .gd-body { padding: 16px 16px 24px; } }

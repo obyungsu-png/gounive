@@ -134,3 +134,51 @@ $$;
 
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- 7) 기사 조회수: 기사별·날짜별 횟수만 저장 (누가 봤는지는 저장하지 않음)
+create table if not exists public.article_views (
+  article_id text not null check (article_id ~ '^[a-z0-9-]{1,60}$'),
+  day        date not null default (now() at time zone 'Asia/Seoul')::date,
+  views      integer not null default 0,
+  primary key (article_id, day)
+);
+-- 정책을 두지 않아 표를 직접 읽거나 쓸 수 없고, 아래 두 함수로만 이용한다
+alter table public.article_views enable row level security;
+revoke all on public.article_views from anon, authenticated;
+
+-- 한 번 보기 (엉뚱한 이름으로 표가 커지지 않게 하루 300개 기사까지만)
+create or replace function public.count_article_view(p_id text)
+returns void
+language plpgsql
+security definer set search_path = public
+as $$
+declare
+  today date := (now() at time zone 'Asia/Seoul')::date;
+begin
+  if p_id is null or p_id !~ '^[a-z0-9-]{1,60}$' then return; end if;
+  update article_views set views = views + 1 where article_id = p_id and day = today;
+  if found then return; end if;
+  if (select count(*) from article_views where day = today) >= 300 then return; end if;
+  insert into article_views (article_id, day, views) values (p_id, today, 1)
+    on conflict (article_id, day) do update set views = article_views.views + 1;
+end;
+$$;
+
+-- 최근 30일 순위
+create or replace function public.popular_articles()
+returns table (article_id text, views bigint)
+language sql stable
+security definer set search_path = public
+as $$
+  select v.article_id, sum(v.views)::bigint
+  from article_views v
+  where v.day > (now() at time zone 'Asia/Seoul')::date - 30
+  group by v.article_id
+  order by 2 desc, 1
+  limit 30;
+$$;
+
+revoke all on function public.count_article_view(text) from public;
+revoke all on function public.popular_articles() from public;
+grant execute on function public.count_article_view(text) to anon, authenticated;
+grant execute on function public.popular_articles() to anon, authenticated;

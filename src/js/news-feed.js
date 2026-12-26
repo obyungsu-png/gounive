@@ -1,10 +1,7 @@
 /* ===== 입시뉴스 도구: 분류 · 쪽 나누기 · 많이 본 순위 =====
-   기사는 모두 src/data/news-articles.json에 있는 우리 글이다. (articles.js)
-   순위만 재외국민교육정보(eduinfo.co.kr)의 '많이 본 기사'를 참고해 같은 주제의 우리 기사로 바꿔 보여 준다. */
+   기사는 모두 src/data/news-articles.json에 있는 우리 글이고, 순위는 우리 사이트의 최근 30일 조회수다. (article-views.js) */
 export const NEWS_CATS = ['전체', '9월 입학', '해외고', '3년 특례', '경쟁률', '2028 변화', '준비·서류', '해외대'];
 export const PER_PAGE = 8;
-
-export const isNewsUrl = url => typeof url === 'string' && url.startsWith('https://eduinfo.co.kr/');
 
 /* 쪽 번호 줄: 7쪽까지는 모두, 그보다 많으면 지금 쪽 주변만 (0은 '…') */
 export function pageNumbers(page, pages) {
@@ -13,25 +10,16 @@ export function pageNumbers(page, pages) {
   return keep.flatMap((n, i) => (i && n - keep[i - 1] > 1 ? [0, n] : [n]));
 }
 
-/* 바깥 순위(주소 목록)를 우리 기사 순서로 바꾸고, 모자라면 목록 순서대로 채움 */
-export function rankOwn(links, articles, count = 8) {
-  const picked = links.map(link => articles.find(a => (a.news || '').split('\n').includes(link))).filter(Boolean);
-  return [...new Set([...picked, ...articles])].slice(0, count);
-}
+/* 조회수가 쌓이기 전에 보여 줄 추천 기사 */
+export const RECOMMENDED = ['eligibility-rules', 'calendar-2027', 'docs-3y', 'fall-compare', 'changes-2028', 'written-exam-2028', 'six-applications', 'ratio-3y-2027'];
+const MIN_VIEWS = 50;     // 모두 합쳐 이만큼 보고
+const MIN_ARTICLES = 5;   // 이만큼의 기사가 읽혔을 때부터 '많이 본 뉴스'
 
-const KEY = 'news3:popular';
-const CACHE_MS = 10 * 60 * 1000;
-
-/* 순위에 있는 주소들 (우리 서버의 /api/popular, 10분 저장) */
-export async function fetchPopularLinks() {
-  try {
-    const c = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-    if (c && Date.now() - c.at < CACHE_MS) return c.data;
-  } catch (e) { /* 저장소를 못 쓰면 바로 요청 */ }
-  const res = await fetch('/api/popular', { signal: AbortSignal.timeout(12000) });
-  const body = res.ok ? await res.json() : null;
-  const data = ((body && body.items) || []).map(a => a && a.link).filter(isNewsUrl);
-  if (!data.length) throw new Error('순위 없음');
-  try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data })); } catch (e) { /* 무시 */ }
-  return data;
+/* 조회수 [{ article_id, views }] → { title, list }. 모자란 자리는 추천 기사로 채움 */
+export function rankArticles(rows, articles, count = 8) {
+  const find = id => articles.find(a => a.id === id);
+  const read = rows.filter(r => r.views > 0 && find(r.article_id)).sort((a, b) => b.views - a.views);
+  const ready = read.length >= MIN_ARTICLES && read.reduce((n, r) => n + Number(r.views), 0) >= MIN_VIEWS;
+  const list = [...(ready ? read.map(r => find(r.article_id)) : []), ...RECOMMENDED.map(find).filter(Boolean), ...articles];
+  return { title: ready ? '많이 본 뉴스' : '추천 뉴스', list: [...new Set(list)].slice(0, count) };
 }

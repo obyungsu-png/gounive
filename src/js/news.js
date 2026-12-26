@@ -1,5 +1,6 @@
 /* ===== 입시뉴스: 홈의 최신뉴스·많이 본 뉴스 + #/news 목록 (쪽 번호) ===== */
-import { fetchPopularLinks, NEWS_CATS, PER_PAGE, pageNumbers, rankOwn } from './news-feed.js';
+import { NEWS_CATS, PER_PAGE, pageNumbers, rankArticles } from './news-feed.js';
+import { fetchViews } from './article-views.js';
 import { articles, findArticles, hashOf, card, day } from './articles.js';
 import { escapeHtml } from './ui.js';
 import { onRouteEnter } from './router.js';
@@ -10,13 +11,15 @@ const catOf = i => (i ? NEWS_CATS[i] : '');
 const badge = a => `<span class="notice-badge nw-cat">${escapeHtml(a.cat)}</span>`;
 const tabs = active => NEWS_CATS.map((c, i) => `<button type="button" data-js data-cat="${i}" class="${i === active ? 'active' : ''}" aria-pressed="${i === active}">${c}</button>`).join('');
 
-/* ---------- 많이 본 뉴스 (홈 · 뉴스 화면 공용) ---------- */
-function drawPopular(links) {
-  const html = rankOwn(links, articles).map((a, i) => `<li${i < 3 ? ' class="top"' : ''}><a ${link(a)}><b>${i + 1}</b><span>${escapeHtml(a.title)}</span></a></li>`).join('');
+/* ---------- 많이 본 뉴스 · 추천 뉴스 (홈 · 뉴스 화면 공용) ---------- */
+function drawPopular(rows) {
+  const { title, list } = rankArticles(rows, articles);
+  const html = list.map((a, i) => `<li${i < 3 ? ' class="top"' : ''}><a ${link(a)}><b>${i + 1}</b><span>${escapeHtml(a.title)}</span></a></li>`).join('');
+  document.querySelectorAll('[data-popular-title]').forEach(el => { el.textContent = title; });
   document.querySelectorAll('[data-popular]').forEach(el => { el.innerHTML = html; });
 }
 drawPopular([]);
-fetchPopularLinks().then(drawPopular).catch(() => { /* 기본 순서를 그대로 둠 */ });
+fetchViews().then(drawPopular).catch(() => { /* 추천 기사를 그대로 둠 */ });
 
 /* ---------- 홈 ---------- */
 function drawHome(cat) {

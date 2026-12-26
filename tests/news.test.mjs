@@ -67,6 +67,14 @@ test('대체 서식: 띄어쓰기 포함 글자 수, 쓸 수 없는 말', () => 
   assert.ok(forms.every(x => rows.some(r => r.univ === x.univ) && ['필수', '해당자', '선택'].includes(x.need) && x.count && Number.isInteger(x.limit)));
 });
 
+test('해외고 전형: 졸업한 학교별 표, 재외한국학교 규정, 수능 없는 전형', () => {
+  const { grads, korean, rows } = read('src/data/overseas-high.json');
+  assert.equal(grads.length, 3);
+  assert.ok(grads.every(g => g.place && g.susi && g.only && g.three && g.twelve));
+  assert.ok(korean.every(x => rows.some(r => r.univ === x.univ) && x.what && x.url.startsWith('https://') && x.source.includes('쪽')));
+  assert.ok(rows.every(r => r.free && typeof r.need === 'string'));
+});
+
 test('많이 본 뉴스: 순위 칸의 eduinfo 기사만 순서대로', () => {
   const html = '<ol><li><a href="https://eduinfo.co.kr/no/">밖</a></li></ol><section class="side-box side-popular"><ol><li><a href="https://eduinfo.co.kr/1/">첫째 &amp; <b>기사</b></a></li><li><a href="https://evil.example/">x</a></li><li><a href="https://eduinfo.co.kr/2/">둘째</a></li></ol></section>';
   assert.deepEqual(parsePopular(html), [{ title: '첫째 & 기사', link: 'https://eduinfo.co.kr/1/' }, { title: '둘째', link: 'https://eduinfo.co.kr/2/' }]);

@@ -163,6 +163,23 @@ export const COLLECTIONS = [
       { key: 'proof', label: '증빙 분량', type: 'text' },
       { key: 'memo', label: '알아 둘 점', type: 'textarea', rows: 2 }
     ] },
+  { id: 'ohsGrads', group: '해외고 전형', label: '졸업한 학교별 전형', file: 'src/data/overseas-high.json', key: 'grads', kind: 'list',
+    title: x => x.place, sub: x => x.susi, blank: () => ({ place: '', susi: '', only: '', three: '', twelve: '' }),
+    fields: [
+      { key: 'place', label: '졸업한 학교', type: 'text' },
+      { key: 'susi', label: '일반 수시', type: 'textarea', rows: 2 },
+      { key: 'only', label: '해외고 전용 전형', type: 'textarea', rows: 2 },
+      { key: 'three', label: '3년 특례', type: 'textarea', rows: 2 },
+      { key: 'twelve', label: '12년 특례', type: 'textarea', rows: 2 }
+    ] },
+  { id: 'ohsKorean', group: '해외고 전형', label: '재외한국학교 규정', file: 'src/data/overseas-high.json', key: 'korean', kind: 'list',
+    title: x => x.univ, sub: x => x.what, blank: () => ({ univ: '', what: '', url: '', source: '' }),
+    fields: [
+      { key: 'univ', label: '대학', type: 'text' },
+      { key: 'what', label: '내용', type: 'textarea', rows: 2 },
+      { key: 'url', label: '모집요강 주소', type: 'url' },
+      { key: 'source', label: '출처 설명 (쪽 번호)', type: 'text' }
+    ] },
   { id: 'ohsFaqs', group: '해외고 전형', label: '자주 묻는 질문', file: 'src/data/overseas-high.json', key: 'faqs', kind: 'list',
     title: x => x.q, sub: x => x.a, blank: () => ({ q: '', a: '' }),
     fields: [

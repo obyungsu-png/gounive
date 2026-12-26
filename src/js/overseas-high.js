@@ -28,7 +28,7 @@ function drawRows() {
   const rows = data.rows.filter(r => group === '전체' || r.group === group);
   $('ohsFilter').innerHTML = GROUPS.map(g => `<button type="button" data-js data-group="${g}" class="${g === group ? 'active' : ''}" aria-pressed="${g === group}">${g}</button>`).join('');
   $('ohsCount').textContent = `${rows.length}개 대학`;
-  $('ohsCompare').innerHTML = `<table><thead><tr>${['대학', '지원할 수 있는 전형', '지원할 수 없는 전형', '수능최저'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${escapeHtml(r.univ)}</th>${[r.open, r.closed, r.csat].map(v => `<td>${v ? escapeHtml(v) : '-'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('ohsCompare').innerHTML = `<table><thead><tr>${['대학', '수능 없이 쓰는 전형', '수능최저가 있는 전형', '지원할 수 없는 전형'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${escapeHtml(r.univ)}</th>${[r.free, r.need, r.closed].map(v => `<td>${v ? escapeHtml(v) : '-'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   $('ohsCards').innerHTML = rows.map(card).join('');
 }
 
@@ -38,7 +38,10 @@ $('ohsRoutes').innerHTML = data.routes.map((r, i) => `<a class="ohs-route" href=
 $('ohsRules').innerHTML = data.rules.map(x => `<li><strong>${escapeHtml(x.title)}</strong> ${escapeHtml(x.body)}</li>`).join('');
 $('ohsDocs').innerHTML = data.docs.map(x => `<div><dt>${escapeHtml(x.name)}</dt><dd>${escapeHtml(x.what)}</dd></div>`).join('');
 $('ohsSteps').innerHTML = data.steps.map(x => `<li><b>${escapeHtml(x.when)}</b><span>${escapeHtml(x.what)}</span></li>`).join('');
-$('ohsNext').innerHTML = data.next.map(x => `<li><strong>${escapeHtml(x.univ)}</strong> ${escapeHtml(x.what)} <a class="text-brand" href="${escapeHtml(x.url)}" target="_blank" rel="noopener">${escapeHtml(x.source)}</a></li>`).join('');
+$('ohsGrads').innerHTML = `<table><thead><tr>${['졸업한 학교', '일반 수시', '해외고 전용 전형', '3년 특례', '12년 특례'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${data.grads.map(g => `<tr><th scope="row">${escapeHtml(g.place)}</th>${[g.susi, g.only, g.three, g.twelve].map(v => `<td>${escapeHtml(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const sourced = list => list.map(x => `<li><strong>${escapeHtml(x.univ)}</strong> ${escapeHtml(x.what)} <a class="text-brand" href="${escapeHtml(x.url)}" target="_blank" rel="noopener">${escapeHtml(x.source)}</a></li>`).join('');
+$('ohsNext').innerHTML = sourced(data.next);
+$('ohsKorean').innerHTML = sourced(data.korean);
 $('ohsFaqs').innerHTML = data.faqs.map(x => `<details><summary>${escapeHtml(x.q)}</summary><p>${escapeHtml(x.a)}</p></details>`).join('');
 /* 대체 서식: 비교표 + 써 보기 */
 $('ohsForms').innerHTML = `<table><thead><tr>${['대학', '제출', '활동 개수', '글자 수', '증빙', '알아 둘 점'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${data.forms.map(r => `<tr><th scope="row">${escapeHtml(r.univ)}</th><td>${r.need === '필수' ? '<strong class="ohs-must">필수</strong>' : escapeHtml(r.need)}</td>${[r.count, r.limit ? `활동마다 ${r.limit}자` : '', r.proof, r.memo].map(v => `<td>${v ? escapeHtml(v) : '-'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;

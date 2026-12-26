@@ -52,8 +52,8 @@ ${JSON.stringify({ common: admissions.common, univs: admissions.univs, rows: adm
 ${JSON.stringify(september.rows)}
 9월에 12년 특례를 뽑는 캠퍼스 (${september.campusNote}): ${JSON.stringify(september.campuses)}
 
-아래는 해외 고등학교 졸업(예정)자가 지원할 수 있는 ${overseasHigh.year}학년도 전형입니다 (업데이트 ${overseasHigh.updated}). ${overseasHigh.note} (open: 지원 가능, closed: 지원 불가, csat: 수능최저. 빈칸은 확인하지 못한 값. forms: 학생부 대체 서식, limit는 활동마다 글자 수이고 0이면 확인하지 못함)
-${JSON.stringify({ rows: overseasHigh.rows.map(({ url, article, ...r }) => r), forms: overseasHigh.forms, rules: overseasHigh.rules, next: overseasHigh.next })}
+아래는 해외 고등학교 졸업(예정)자가 지원할 수 있는 ${overseasHigh.year}학년도 전형입니다 (업데이트 ${overseasHigh.updated}). ${overseasHigh.note} (open: 지원 가능, closed: 지원 불가, free: 수능최저 없는 전형, need: 수능최저 있는 전형, grads: 졸업한 학교별 가능 전형, korean: 재외한국학교 규정. 빈칸은 확인하지 못한 값. forms: 학생부 대체 서식, limit는 활동마다 글자 수이고 0이면 확인하지 못함)
+${JSON.stringify({ rows: overseasHigh.rows.map(({ url, article, ...r }) => r), forms: overseasHigh.forms, grads: overseasHigh.grads, korean: overseasHigh.korean.map(({ url, ...r }) => r), faqs: overseasHigh.faqs, rules: overseasHigh.rules, next: overseasHigh.next })}
 
 아래는 ${plan.year}학년도 대학별 계획입니다 (${plan.source}). ${plan.note} (three: 3년 특례, twelve: 12년 특례, fall: 9월 입학 모집, written: 3년 특례 필답고사)
 ${JSON.stringify({ schedule: plan.schedule, rows: plan.rows })}`;

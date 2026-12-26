@@ -61,6 +61,14 @@
 .data-info .data-meta { font-size: 11px; color: #aaa; }
 
 /* 상담 공통 */
+.consult-stats { display: flex; background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
+.consult-stat { flex: 1; text-align: center; padding: 18px 10px; border-right: 1px solid #eee; }
+.consult-stat:last-child { border-right: none; }
+.consult-stat .stat-label { font-size: 12px; color: #888; margin-bottom: 6px; }
+.consult-stat .stat-value { font-size: 20px; font-weight: 800; color: #2db4a8; }
+.consult-stat .stat-value.black { color: #333; }
+.consult-banner { background: linear-gradient(90deg, #2db4a8, #00897b); color: #fff; border-radius: 10px; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 14px; font-weight: 600; }
+.consult-banner a { color: #fff; background: rgba(255,255,255,0.2); padding: 8px 18px; border-radius: 6px; font-size: 13px; }
 .empty-state { text-align: center; padding: 60px 20px; color: #aaa; }
 .empty-state i { font-size: 40px; margin-bottom: 12px; display: block; color: #ddd; }
 

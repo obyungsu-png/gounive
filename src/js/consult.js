@@ -9,7 +9,7 @@ let consultScope = 'mine';
 
 /* 탭: 0 자주 묻는 질문 · 1 내 질문 · 2 공개 질문 */
 export function setConsultTab(idx) {
-  document.querySelectorAll('#qaTabs button:not(.ok-btn)').forEach((b, i) => { b.classList.toggle('active', i === idx); b.setAttribute('aria-pressed', String(i === idx)); });
+  document.querySelectorAll('#qaTabs button').forEach((b, i) => { b.classList.toggle('active', i === idx); b.setAttribute('aria-pressed', String(i === idx)); });
   document.getElementById('qaFaq').hidden = idx !== 0;
   document.getElementById('qaList').hidden = idx === 0;
   syncRoute('consultOverlay', idx);

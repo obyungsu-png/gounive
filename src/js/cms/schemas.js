@@ -8,7 +8,7 @@ export const LINK_CHOICES = [
   ['#/admissions/3year', '특례전형정보 (3년)'], ['#/admissions/12year', '특례전형정보 (12년)'], ['#/results/3year', '대학별 성적분석'],
   ['#/grades', '해외학교 성적 입력'], ['#/prepare/roadmap', '준비 로드맵'], ['#/prepare/factors', '전형요소별 준비'],
   ['#/prepare/schedule', '특례 일정'], ['#/prepare/checklist', '체크리스트'], ['#/prepare/glossary', '용어사전'],
-  ['#/library', '자료실'], ['#/consult', '입시상담'], ['#/institutions/schools', '한국학교'], ['#/institutions/centers', '한국교육원'],
+  ['#/library', '자료실'], ['#/consult', '입시상담 (자주 묻는 질문)'], ['#/institutions/schools', '한국학교'], ['#/institutions/centers', '한국교육원'],
   ['#/return', '귀국학생 편입학'], ['#/en', 'English Guide'], ['#/policy/privacy', '개인정보처리방침'],
   ['action:docs', '서류준비 가이드 (안내창)'], ['action:guide', '자격요건 입력 가이드 (안내창)'], ['action:novice', '초보자 가이드 (안내창)'], ['action:consult', '상담 신청 (안내창)']
 ];
@@ -264,6 +264,16 @@ export const COLLECTIONS = [
   { id: 'instMeta', group: '자료실 · 기관', label: '기관 현황 기준', file: 'src/data/institutions.json', key: '', kind: 'object',
     fields: [{ key: 'asOf', label: '기준 시점', type: 'text' }, { key: 'source', label: '출처', type: 'text' }] },
 
+  /* ---------- 자주 묻는 질문 ---------- */
+  { id: 'faq', group: '자주 묻는 질문', label: '질문과 답 (해외고 질문 일부는 해외고 전형에 있음)', file: 'src/data/faq.json', key: 'items', kind: 'list',
+    title: x => x.q, sub: x => x.cat, blank: () => ({ cat: '특례 자격', q: '', a: '', link: '', label: '' }),
+    fields: [
+      { key: 'cat', label: '분류', type: 'select', options: ['특례 자격', '해외고·수시', '9월 입학', '서류', '시험·성적', '상담·이용'] },
+      { key: 'q', label: '질문', type: 'text' },
+      { key: 'a', label: '답변', type: 'textarea', rows: 4 },
+      { key: 'link', label: '더 볼 곳 (선택)', type: 'link' },
+      { key: 'label', label: '링크 글자 (선택)', type: 'text' }
+    ] },
   /* ---------- 사이트 · 참조 사이트 ---------- */
   { id: 'site', group: '사이트 설정', label: '사이트 · 운영자 정보', file: 'src/data/site.json', key: '', kind: 'object',
     fields: [

@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { isNewsUrl, pageNumbers, rankOwn, NEWS_CATS } from '../src/js/news-feed.js';
 import { parsePopular } from '../server/popular.js';
 import { checkActivity } from '../src/js/record-form.js';
+import { findFaqs } from '../src/js/faq-search.js';
 import { applyState, upcoming, kstToday } from '../src/js/dday.js';
 
 const read = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
@@ -73,6 +74,18 @@ test('해외고 전형: 졸업한 학교별 표, 재외한국학교 규정, 수�
   assert.ok(grads.every(g => g.place && g.susi && g.only && g.three && g.twelve));
   assert.ok(korean.every(x => rows.some(r => r.univ === x.univ) && x.what && x.url.startsWith('https://') && x.source.includes('쪽')));
   assert.ok(rows.every(r => r.free && typeof r.need === 'string'));
+});
+
+test('자주 묻는 질문: 분류와 링크, 비슷한 질문 찾기', () => {
+  const { cats, items } = read('src/data/faq.json');
+  const ids = read('src/data/news-articles.json').map(a => a.id);
+  assert.ok(items.every(x => cats.includes(x.cat) && /[?.]$/.test(x.q) && x.a));
+  assert.ok(cats.every(c => items.some(x => x.cat === c)));
+  assert.equal(new Set(items.map(x => x.q)).size, items.length);
+  items.filter(x => x.link.startsWith('#/news/')).forEach(x => assert.ok(ids.includes(x.link.slice(7)), x.link));
+  assert.match(findFaqs(items, '재외한국학교는 해외고인가요')[0].q, /재외한국학교/);
+  assert.match(findFaqs(items, '필답고사 대학')[0].q, /필답고사/);
+  assert.deepEqual(findFaqs(items, ' '), []);
 });
 
 test('많이 본 뉴스: 순위 칸의 eduinfo 기사만 순서대로', () => {

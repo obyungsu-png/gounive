@@ -1,11 +1,8 @@
-/* ===== 제도안내 FAQ · 재외교육기관 탭 — 기관 목록: src/data/institutions.json ===== */
+/* ===== 재외교육기관 탭 — 기관 목록: src/data/institutions.json ===== */
 import inst from '../data/institutions.json';
 import { syncRoute, onRouteEnter } from './router.js';
 import { escapeHtml } from './ui.js';
 
-export function toggleOkFaq(el) {
-  el.parentElement.classList.toggle('open');
-}
 export function switchInstTab(idx) {
   document.querySelectorAll('#instOverlay .ok-tab').forEach((t,i) => t.classList.toggle('active', i === idx));
   document.querySelectorAll('#instOverlay .ok-tab-panel').forEach((p,i) => p.classList.toggle('active', i === idx));

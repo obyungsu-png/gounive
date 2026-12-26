@@ -1,5 +1,6 @@
 import { openPage, navigate } from './router.js';
 import { articles, hashOf } from './articles.js';
+import { faqs, showFaq } from './faq.js';
 import { openProgram } from './program.js';
 import { openDocsGuide, openGuideModal } from './modals.js';
 import { showUniversity } from './univ-info.js';
@@ -24,7 +25,7 @@ const SEARCH_PAGES = [
   { title: '해외학교 성적 입력', desc: 'GPA·IB·백분율 평균 계산', keys: '성적 GPA 학점 IB 백분율 계산 환산 해외성적 SAT TOEFL', run: () => openPage('gradeOverlay') },
   { title: '재외국민 대학별성적분석', desc: '특례 운영 대학과 모집인원', keys: '성적분석 대학별 모집인원 운영 대학', run: () => openPage('univGradeOverlay') },
   { title: '재외국민 대입정보자료실', desc: '모집요강·자료집', keys: '자료실 자료 모집요강 시행계획 설명회 다운로드', run: () => openPage('dataOverlay') },
-  { title: '특례 입시상담', desc: '온라인 상담 신청', keys: '상담 질문 문의 1600-1615 전화', run: () => openPage('consultOverlay') },
+  { title: '입시상담', desc: '자주 묻는 질문 · 질문하기', keys: '상담 질문 문의 FAQ 자주 묻는 질문 1600-1615 전화', run: () => openPage('consultOverlay') },
   { title: '재외교육기관', desc: '한국학교·한국교육원', keys: '한국학교 한국교육원 재외교육기관 OKEP 교육원 국가', run: () => openPage('instOverlay') },
   { title: '귀국학생 편입학', desc: '학력인정·편입학 절차', keys: '귀국 편입 편입학 학력인정 학년 결정 재취학', run: () => openPage('returnOverlay') },
   { title: '서류준비 가이드', desc: '필수서류·인증·번역', keys: '서류 아포스티유 번역 출입국 재직증명 가족관계', run: () => openDocsGuide() },
@@ -32,7 +33,8 @@ const SEARCH_PAGES = [
   { title: 'English Guide', desc: '영어 안내 페이지', keys: 'english en 영어 guide overseas special admission', run: () => openPage('enOverlay') },
   { title: '대학별 특례 정보', desc: '대학마다 3년·12년 특례 비교', keys: '대학 대학정보 대학교 입학처 대학별', run: () => openPage('univOverlay') },
   { title: '개인정보처리방침', desc: '운영 정책', keys: '개인정보 처리방침 약관 이용약관 탈퇴 회원탈퇴 이메일 무단수집', run: () => openPage('policyOverlay', 0) },
-  { title: '회원 탈퇴', desc: '계정과 기록 삭제', keys: '탈퇴 회원탈퇴 계정 삭제', run: () => openPage('loginOverlay', 'withdraw') }
+  { title: '회원 탈퇴', desc: '계정과 기록 삭제', keys: '탈퇴 회원탈퇴 계정 삭제', run: () => openPage('loginOverlay', 'withdraw') },
+  ...faqs.map(x => ({ title: x.q, desc: `자주 묻는 질문 · ${x.cat}`, keys: '', run: () => showFaq(x.q) }))
 ];
 
 function buildSearchResults(q) {

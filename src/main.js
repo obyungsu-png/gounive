@@ -31,14 +31,15 @@ import { openPage, showHome, startRouter } from './js/router.js';
 import { toggleMenu, closeMenu, menuGo, openNotices, openMyArea, toggleNavTab } from './js/menu.js';
 import { bannerGo, bannerNext, bannerPrev } from './js/banner.js';
 import { openGuideModal, closeGuideModal, switchGuideTab, openNoviceGuide, closeNoviceGuide, openDocsGuide, closeDocsGuide } from './js/modals.js';
-import { toggleOkFaq, switchInstTab } from './js/ok-pages.js';
+import { switchInstTab } from './js/ok-pages.js';
 import { switchUnivGradeTab } from './js/univ-grade.js';
 import { openProgram, switchProgramTab, resetChecklist } from './js/program.js';
 import { resetOverseasGrades } from './js/overseas-grade.js';
 import { setAdmType, renderAdmTable, resetAdmFilters } from './js/teukrye-adm.js';
 import { loginUser, signupUser, requestPasswordReset, saveNewPassword, logoutUser, withdrawUser } from './js/auth.js';
 import { switchPolicyTab } from './js/policy.js';
-import { setConsultScope, openConsultForm, closeConsultForm, submitConsult } from './js/consult.js';
+import './js/faq.js';
+import { setConsultTab, openConsultForm, closeConsultForm, submitConsult } from './js/consult.js';
 import './js/stay-calc.js';
 import './js/univ-info.js';
 import './js/cms-entry.js';
@@ -57,11 +58,11 @@ Object.assign(window, {
   toggleMenu, closeMenu, menuGo, openNotices, openMyArea, toggleNavTab,
   bannerGo, bannerNext, bannerPrev,
   openGuideModal, closeGuideModal, switchGuideTab, openNoviceGuide, closeNoviceGuide, openDocsGuide, closeDocsGuide,
-  toggleOkFaq, switchInstTab, switchUnivGradeTab,
+  switchInstTab, switchUnivGradeTab,
   openProgram, switchProgramTab, resetChecklist, resetOverseasGrades,
   setAdmType, renderAdmTable, resetAdmFilters,
   loginUser, signupUser, requestPasswordReset, saveNewPassword, logoutUser, withdrawUser, switchPolicyTab,
-  setConsultScope, openConsultForm, closeConsultForm, submitConsult,
+  setConsultTab, openConsultForm, closeConsultForm, submitConsult,
   switchNewsTab, newsMore, openAiHelper
 });
 

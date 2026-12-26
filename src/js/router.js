@@ -20,7 +20,7 @@ const ROUTES = [
   { path: 'grades',       page: 'gradeOverlay',     title: '해외학교 성적 입력' },
   { path: 'prepare',      page: 'programOverlay',   title: '특례 입시 준비 가이드', subs: ['roadmap', 'factors', 'schedule', 'checklist', 'glossary'] },
   { path: 'library',      page: 'dataOverlay',      title: '재외국민 대입정보자료실' },
-  { path: 'consult',      page: 'consultOverlay',   title: '특례 입시상담' },
+  { path: 'consult',      page: 'consultOverlay',   title: '입시상담', subs: ['faq', 'mine', 'public'] },
   { path: 'institutions', page: 'instOverlay',      title: '재외교육기관', subs: ['schools', 'centers'] },
   { path: 'return',       page: 'returnOverlay',    title: '귀국학생 편입학 안내' },
   { path: 'en',           page: 'enOverlay',        title: 'English Guide', lang: 'en' },

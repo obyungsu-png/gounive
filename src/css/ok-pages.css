@@ -38,13 +38,6 @@
 .ok-list li { list-style: disc; margin-bottom: 4px; }
 .ok-list strong { color: #1a5c3a; }
 
-.ok-faq-item { background: #fff; border: 1px solid #e6eeee; border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
-.ok-faq-q { display: flex; align-items: center; gap: 10px; padding: 15px 18px; font-size: 14px; font-weight: 700; color: #333; cursor: pointer; }
-.ok-faq-q::before { content: 'Q'; color: #2db4a8; font-weight: 800; }
-.ok-faq-q i { margin-left: auto; color: #aaa; transition: transform 0.2s; }
-.ok-faq-a { display: none; padding: 0 18px 16px 42px; font-size: 13px; color: #555; line-height: 1.8; }
-.ok-faq-item.open .ok-faq-a { display: block; }
-.ok-faq-item.open .ok-faq-q i { transform: rotate(180deg); }
 
 .ok-tabs { display: flex; border-bottom: 2px solid #e0e0e0; margin-bottom: 20px; }
 .ok-tab { padding: 12px 24px; font-size: 15px; font-weight: 700; color: #aaa; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; }

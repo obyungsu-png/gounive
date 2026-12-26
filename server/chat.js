@@ -7,6 +7,7 @@
 import { makeClient, friendly } from './ai.js';
 import admissions from '../src/data/teukrye-admissions.json' with { type: 'json' };
 import september from '../src/data/september-admissions.json' with { type: 'json' };
+import articles from '../src/data/news-articles.json' with { type: 'json' };
 import plan from '../src/data/plan-2028.json' with { type: 'json' };
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
@@ -20,6 +21,7 @@ const PAGES = `사이트 화면 주소 (답변에 링크로 안내할 때 이 �
 - [9월 입학](#/september): 12년 특례·외국고전형 가을학기 접수 일정
 - [2028학년도 미리보기](#/plan2028): 대학별 2028 전형방법, 필답고사 보는 대학, 달라지는 점
 - [입시뉴스](#/news)
+${articles.map(a => `- [${a.title}](#/news/${a.id}): ${a.univ} · ${a.cat}`).join('\n')}
 - [대학별 성적분석](#/results)
 - [해외학교 성적 입력](#/grades)
 - [특례 준비 로드맵](#/prepare/roadmap), [준비 일정](#/prepare/schedule), [서류 체크리스트](#/prepare/checklist), [용어집](#/prepare/glossary)

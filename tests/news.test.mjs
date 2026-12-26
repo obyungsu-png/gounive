@@ -2,22 +2,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { plainText, cleanExcerpt, toArticle } from '../src/js/news-feed.js';
+import { isNewsUrl, pageNumbers, rankOwn, NEWS_CATS } from '../src/js/news-feed.js';
 import { parsePopular } from '../server/popular.js';
 import { applyState, upcoming, kstToday } from '../src/js/dday.js';
 
 const read = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 
-test('기사 글자 정리: 태그·기호 변환, 소개글 앞머리 제거', () => {
-  assert.equal(plainText('<b>연세대 &#8216;12특&#8217;</b> &amp; 3특'), '연세대 ‘12특’ & 3특');
-  assert.equal(cleanExcerpt('<p>재외국민교육정보 | 기자 핵심 요약 원서접수: 3월 [&hellip;]</p>'), '원서접수: 3월…');
+test('쪽 번호: 7쪽까지는 모두, 많으면 지금 쪽 주변만', () => {
+  assert.deepEqual(pageNumbers(1, 5), [1, 2, 3, 4, 5]);
+  assert.deepEqual(pageNumbers(1, 19), [1, 2, 0, 19]);
+  assert.deepEqual(pageNumbers(10, 19), [1, 0, 9, 10, 11, 0, 19]);
+  assert.deepEqual(pageNumbers(19, 19), [1, 0, 18, 19]);
 });
 
-test('기사 주소가 eduinfo가 아니면 버림, 분류 말머리', () => {
-  const p = { link: 'https://eduinfo.co.kr/a/', title: { rendered: 'A' }, date: '2026-12-26T10:00:00', categories: [4, 9] };
-  assert.deepEqual(toArticle(p), { title: 'A', link: 'https://eduinfo.co.kr/a/', date: '2026-12-26', cat: '해외대', excerpt: '' });
-  assert.equal(toArticle({ ...p, link: 'javascript:alert(1)' }), null);
-  assert.equal(toArticle({ ...p, link: 'https://eduinfo.co.kr.evil.example/' }), null);
+test('많이 본 순위를 우리 기사로 바꾸고 모자라면 채움, 겹치지 않음', () => {
+  const list = [{ id: 'a', news: '' }, { id: 'b', news: 'https://eduinfo.co.kr/1/\nhttps://eduinfo.co.kr/2/' }, { id: 'c', news: 'https://eduinfo.co.kr/3/' }];
+  const ids = links => rankOwn(links, list, 3).map(a => a.id);
+  assert.deepEqual(ids(['https://eduinfo.co.kr/3/', 'https://eduinfo.co.kr/2/', 'https://eduinfo.co.kr/1/', 'https://eduinfo.co.kr/9/']), ['c', 'b', 'a']);
+  assert.deepEqual(ids([]), ['a', 'b', 'c']);
+  assert.ok(!isNewsUrl('https://eduinfo.co.kr.evil.example/'));
 });
 
 test('접수 상태: 시작 전 · 접수 중 · 마감일 · 마감 후, 한국 날짜', () => {
@@ -44,4 +47,26 @@ test('많이 본 뉴스: 순위 칸의 eduinfo 기사만 순서대로', () => {
   const html = '<ol><li><a href="https://eduinfo.co.kr/no/">밖</a></li></ol><section class="side-box side-popular"><ol><li><a href="https://eduinfo.co.kr/1/">첫째 &amp; <b>기사</b></a></li><li><a href="https://evil.example/">x</a></li><li><a href="https://eduinfo.co.kr/2/">둘째</a></li></ol></section>';
   assert.deepEqual(parsePopular(html), [{ title: '첫째 & 기사', link: 'https://eduinfo.co.kr/1/' }, { title: '둘째', link: 'https://eduinfo.co.kr/2/' }]);
   assert.deepEqual(parsePopular('<html></html>'), []);
+});
+
+test('입시뉴스 기사: 주소 이름이 겹치지 않고 출처·본문이 모두 있음', async () => {
+  const fs = await import('node:fs');
+  const list = JSON.parse(fs.readFileSync(new URL('../src/data/news-articles.json', import.meta.url), 'utf8'));
+  assert.equal(new Set(list.map(a => a.id)).size, list.length);
+  const news = list.flatMap(a => a.news.split('\n')).filter(Boolean);
+  assert.equal(new Set(news).size, news.length, '바깥 기사 주소가 두 기사에 겹침');
+  assert.ok(news.every(isNewsUrl));
+  for (const a of list) {
+    assert.match(a.id, /^[a-z0-9-]+$/);
+    assert.match(a.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(a.title && a.lead && a.facts.length && a.sections.every(x => x.title && (x.text || x.table || x.body)), a.id);
+    assert.ok(NEWS_CATS.includes(a.cat) && /^[^|]+\|[^|]+$/.test(a.thumb), a.id + ' 분류·카드');
+    for (const s of a.sections) {
+      assert.ok(new Set(s.table.split('\n').map(r => r.split('|').length)).size === 1, `${a.id} 표 칸 수: ${s.title}`);
+      assert.ok(s.refs.split(',').filter(Boolean).every(n => a.sources[n - 1]), `${a.id} 출처 번호: ${s.title}`);
+    }
+    for (const c of a.charts) assert.ok(c.items.split('\n').every(l => Number(l.split('|')[1]) >= 0), a.id + ' 그래프');
+    assert.ok(a.sources.length && a.sources.every(x => x.url.startsWith('https://') && x.pages), a.id + ' 출처');
+    if (a.status === '작년 요강 기준') assert.ok(a.note, a.id + ' 주의 문구');
+  }
 });

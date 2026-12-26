@@ -7,6 +7,7 @@ import { displayPage, displayHome } from './pages.js';
 
 const BASE_TITLE = '재외국민 One Stop 서비스';
 const ROUTES = [
+  { path: 'news',         page: 'articleOverlay',   title: '입시뉴스', param: true },   // #/news/기사id
   { path: 'news',         page: 'newsOverlay',      title: '입시뉴스' },
   { path: 'september',    page: 'sepOverlay',       title: '9월 입학' },
   { path: 'plan2028',     page: 'planOverlay',      title: '2028학년도 미리보기' },
@@ -30,7 +31,7 @@ const ROUTES = [
 const enterHandlers = {};
 let renderedHash = null;
 
-/* 화면에 들어올 때 실행할 동작 등록 (하위 탭이 있으면 탭 번호를 받음) */
+/* 화면에 들어올 때 실행할 동작 등록 (하위 탭이 있으면 탭 번호를, param 화면이면 주소의 뒷부분을 받음. 문자열을 돌려주면 창 제목이 됨) */
 export function onRouteEnter(pageId, fn) { enterHandlers[pageId] = fn; }
 
 /* 페이지 id(+하위 탭 번호 또는 이름) → '#/경로/하위' */
@@ -65,7 +66,7 @@ function renderRoute() {
   const hash = location.hash || '#/';
   renderedHash = hash;
   const [path, sub] = hash.replace(/^#\/?/, '').split('/');
-  const route = ROUTES.find(r => r.path === path);
+  const route = ROUTES.find(r => r.path === path && (!r.param || sub));
   document.documentElement.lang = (route && route.lang) || 'ko';
   if (!route) {
     displayHome();
@@ -74,8 +75,8 @@ function renderRoute() {
   }
   displayPage(route.page);
   const enter = enterHandlers[route.page];
-  if (enter) enter(route.subs ? Math.max(0, route.subs.indexOf(sub)) : undefined);
-  document.title = `${route.title} | ${BASE_TITLE}`;
+  const title = enter && enter(route.param ? sub : route.subs ? Math.max(0, route.subs.indexOf(sub)) : undefined);
+  document.title = `${typeof title === 'string' ? title : route.title} | ${BASE_TITLE}`;
 }
 
 /* 모든 모듈이 등록을 마친 뒤 main.js에서 호출 */

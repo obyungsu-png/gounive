@@ -1,5 +1,5 @@
 /* ===== 화면(오버레이) 표시 ===== */
-export const ALL_PAGES = ['newsOverlay','sepOverlay','planOverlay','univOverlay','admOverlay','gradeOverlay','dataOverlay','consultOverlay','univGradeOverlay','loginOverlay','systemOverlay','instOverlay','returnOverlay','programOverlay','stayOverlay','enOverlay','policyOverlay','cmsOverlay'];
+export const ALL_PAGES = ['newsOverlay','articleOverlay','sepOverlay','planOverlay','univOverlay','admOverlay','gradeOverlay','dataOverlay','consultOverlay','univGradeOverlay','loginOverlay','systemOverlay','instOverlay','returnOverlay','programOverlay','stayOverlay','enOverlay','policyOverlay','cmsOverlay'];
 
 export function displayPage(id) {
   const wasOpen = document.getElementById(id).classList.contains('open');

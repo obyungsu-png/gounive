@@ -1,4 +1,4 @@
-.ok-wrap { max-width: 1140px; margin: 0 auto; padding: 26px 40px 10px; }
+.ok-wrap { max-width: 1400px; margin: 0 auto; padding: 26px 80px 10px 40px; }   /* 홈(.main-wrap)·.info-body와 같은 폭 */
 .ok-hero-sub { font-size: 14px; color: #777; margin-top: 8px; }
 .ok-intro { background: #e8f5f4; border: 1px solid #b8e6e2; border-radius: 10px; padding: 18px 22px; font-size: 14px; color: #444; line-height: 1.8; margin-bottom: 26px; }
 .ok-intro strong { color: #1a5c3a; }

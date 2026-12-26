@@ -117,6 +117,27 @@ export const COLLECTIONS = [
       { key: 'note', label: '위쪽 안내 문구', type: 'textarea', rows: 3 }
     ] },
 
+  /* ---------- 입시뉴스 ---------- */
+  { id: 'articles', group: '입시뉴스', label: '입시뉴스 기사', file: 'src/data/news-articles.json', key: '', kind: 'list',
+    title: a => a.title, sub: a => `${a.cat} · ${a.univ} · ${a.status}`,
+    blank: () => ({ id: 'new-article', univ: '', cat: '9월 입학', date: '', status: '2027 확정', title: '', lead: '', note: '', thumb: '', facts: [], charts: [], sections: [], sources: [], news: '' }),
+    fields: [
+      { key: 'id', label: '주소 이름', type: 'text', hint: '영문 소문자·숫자·- 만. 예: yonsei-2027-fall → #/news/yonsei-2027-fall' },
+      { key: 'title', label: '제목', type: 'text' },
+      { key: 'univ', label: '대학', type: 'text' },
+      { key: 'cat', label: '분류', type: 'select', options: ['9월 입학', '3년 특례', '경쟁률', '2028 변화', '준비·서류', '해외대'].map(c => [c, c]) },
+      { key: 'date', label: '자료 확인일', type: 'text', hint: 'YYYY-MM-DD' },
+      { key: 'status', label: '상태', type: 'select', options: ['2027 확정', '작년 요강 기준', '일정 미발표', '2027 요강 기준', '2028 계획', '2027 최종', '2026 최종', '공통 기준'].map(c => [c, c]) },
+      { key: 'lead', label: '첫 문단', type: 'textarea', rows: 3 },
+      { key: 'note', label: '주의 문구 (선택)', type: 'textarea', rows: 2 },
+      { key: 'thumb', label: '네모 카드 문구', type: 'text', hint: '큰 글씨|작은 글씨. 예: 8.08 : 1|2027 경쟁률' },
+      { key: 'facts', label: '핵심 요약', type: 'list', fields: [{ key: 'label', label: '항목', type: 'text' }, { key: 'value', label: '내용', type: 'text' }], blank: () => ({ label: '', value: '' }) },
+      { key: 'charts', label: '막대그래프 (선택)', type: 'list', fields: [{ key: 'title', label: '제목', type: 'text' }, { key: 'unit', label: '단위', type: 'text' }, { key: 'items', label: '이름|숫자|설명 (한 줄에 하나씩)', type: 'textarea', rows: 5 }], blank: () => ({ title: '', unit: '명', items: '' }) },
+      { key: 'sections', label: '본문 묶음', type: 'list', fields: [{ key: 'title', label: '소제목', type: 'text' }, { key: 'body', label: '설명 문단 (선택)', type: 'textarea', rows: 3 }, { key: 'table', label: '표 (선택, 한 줄이 한 행 · 칸은 | 로 나눔 · 첫 줄은 제목)', type: 'textarea', rows: 5 }, { key: 'text', label: '목록 (선택, 한 줄에 하나씩)', type: 'textarea', rows: 5 }, { key: 'kind', label: '목록 모양', type: 'select', options: [['', '점 목록'], ['check', '점검표']] }, { key: 'refs', label: '근거 출처 번호 (예: 1,2)', type: 'text' }], blank: () => ({ title: '', body: '', table: '', text: '', kind: '', refs: '' }) },
+      { key: 'sources', label: '출처 (대학 원문)', type: 'list', fields: [{ key: 'title', label: '자료 이름', type: 'text' }, { key: 'url', label: '주소', type: 'url' }, { key: 'pages', label: '확인한 쪽수', type: 'text' }], blank: () => ({ title: '', url: '', pages: '' }) },
+      { key: 'news', label: '같은 주제의 eduinfo 기사 주소 (한 줄에 하나씩, 많이 본 순위 계산용)', type: 'textarea', rows: 2 }
+    ] },
+
   /* ---------- 2028 미리보기 ---------- */
   { id: 'planRows', group: '2028 미리보기', label: '대학별 2028 계획', file: 'src/data/plan-2028.json', key: 'rows', kind: 'list',
     title: r => r.univ, sub: r => r.change || r.three || r.twelve,

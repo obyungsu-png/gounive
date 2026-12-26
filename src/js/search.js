@@ -1,4 +1,5 @@
-import { openPage } from './router.js';
+import { openPage, navigate } from './router.js';
+import { articles, hashOf } from './articles.js';
 import { openProgram } from './program.js';
 import { openDocsGuide, openGuideModal } from './modals.js';
 import { showUniversity } from './univ-info.js';
@@ -7,6 +8,7 @@ import { renderAdmTable, admRows } from './teukrye-adm.js';
 
 /* ===== 사이트 통합검색 (페이지 · 대학 · 특례전형 · 용어) ===== */
 const SEARCH_PAGES = [
+  ...articles.map(a => ({ title: a.title, desc: `입시뉴스 · ${a.cat}`, keys: `뉴스 ${a.cat} ${a.univ} ${a.lead}`, run: () => navigate(hashOf(a)) })),
   { title: '2028학년도 미리보기', desc: '대학별 2028 전형방법·필답고사 대학·일정', keys: '2028 시행계획 변경 달라지는 필답고사 지필 세종대 숙명여대 홍익대 아주대 인하대 한국항공대', run: () => openPage('planOverlay') },
   { title: '입시뉴스', desc: '재외국민 입시 최신 기사', keys: '뉴스 소식 기사 입시뉴스 경쟁률 칼럼', run: () => openPage('newsOverlay') },
   { title: '2027년 9월 입학', desc: '12년 특례·외국고전형 접수 일정', keys: '9월 가을 후기 입학 일정 원서접수 12년 KAIST 카이스트 항공대', run: () => openPage('sepOverlay') },

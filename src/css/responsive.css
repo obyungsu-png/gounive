@@ -3,6 +3,7 @@
 @media (max-width: 1200px) {
   .main-wrap { padding: 20px 80px 40px 24px; }
   .info-body { padding: 24px 80px 24px 24px; }
+  .ok-wrap { padding: 24px 80px 10px 24px; }
   .steps-grid { grid-template-columns: repeat(2, 1fr); }
   .banner-illustration { right: 16px; width: 180px; }
   .banner-illustration i.main-icon { font-size: 100px; }

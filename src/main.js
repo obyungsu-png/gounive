@@ -43,6 +43,7 @@ import './js/stay-calc.js';
 import './js/univ-info.js';
 import './js/cms-entry.js';
 import './js/library.js';
+import './js/articles.js';
 import './js/news.js';
 import './js/september.js';
 import './js/plan-2028.js';

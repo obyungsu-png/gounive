@@ -1,0 +1,17 @@
+<div class="info-overlay" id="articleOverlay">
+  <div class="info-topbar">
+    <i class="fas fa-home clickable" onclick="showHome()"></i>
+    <span class="bc-sep">›</span><a href="#/news">입시뉴스</a>
+    <span class="bc-sep">›</span><span class="bc-cur" id="artCrumb">기사</span>
+    <button class="info-close-btn" onclick="showHome()"><i class="fas fa-home"></i> 홈으로</button>
+  </div>
+  <div class="ok-wrap">
+    <div class="nw-cols">
+      <article class="art" id="artBody"></article>
+      <aside class="nw-aside" aria-label="다른 기사">
+        <section class="uc-card"><h2 class="side-title">최신뉴스</h2><ul class="nw-latest" id="artOthers"></ul></section>
+        <section class="uc-card"><h2 class="side-title">많이 본 뉴스</h2><ol class="nw-rank" data-popular></ol></section>
+      </aside>
+    </div>
+  </div>
+</div>

@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import fs from 'node:fs';
 import path from 'node:path';
+import popular from './api/popular.js';
 
 /* index.html의 <!-- @include 경로 --> 를 해당 파일 내용으로 치환 (개발 서버·빌드 공통) */
 const INCLUDE_RE = /<!--\s*@include\s+([\w\-./]+)\s*-->/g;
@@ -39,8 +40,11 @@ function woff2Only() {
   };
 }
 
+/* npm run dev에서도 많이 본 뉴스를 볼 수 있게 서버 함수를 연결 */
+const devPopular = () => ({ name: 'dev-popular', configureServer(server) { server.middlewares.use('/api/popular', popular); } });
+
 export default defineConfig({
   base: './',            // GitHub Pages 하위 경로 등 어디에 올려도 동작하도록 상대 경로
-  plugins: [htmlIncludes(), woff2Only()],
+  plugins: [htmlIncludes(), woff2Only(), devPopular()],
   build: { outDir: 'dist' }
 });

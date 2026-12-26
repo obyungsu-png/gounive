@@ -252,7 +252,7 @@ a { text-decoration: none; color: inherit; cursor: pointer; }
 .slide-3 .feature-title { font-size: 12px; font-weight: 700; color: #2db4a8; }
 .slide-3 .feature-desc { font-size: 11px; color: #666; margin-top: 2px; }
 
-.slide-4 .banner-title { color: #9e9e9e; }
+.slide-4 .banner-title { color: #5d6b62; }
 .slide-4 .banner-title em { color: #43a047; font-size: 38px; }
 .slide-4 .banner-desc { color: #555; }
 .slide-4 .pill-row { display: flex; gap: 8px; margin: 12px 0; }

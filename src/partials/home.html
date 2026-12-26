@@ -1,72 +1,5 @@
 <div class="main-wrap" id="mainWrap">
 
-  <!-- 메인: 입시뉴스 (news.js) + 로그인 · 다가오는 9월 입학 접수 (september.js) -->
-  <div class="home-top">
-    <section class="home-news" aria-label="입시뉴스">
-      <div class="nw-head">
-        <h1>입시뉴스</h1>
-        <div class="uc-filter" id="homeNewsTabs" role="group" aria-label="기사 분류"></div>
-        <a class="nw-all" href="#/news">전체 기사 ›</a>
-      </div>
-      <div class="nw-body" id="homeNews"></div>
-      <p class="nw-credit">기사 제공: 재외국민교육정보(eduinfo.co.kr) · 누르면 원문이 새 창으로 열립니다.</p>
-    </section>
-    <div class="home-side">
-      <div class="login-sidebar">
-        <!-- 로그인 전 상태 -->
-        <div class="login-before" id="loginBeforeBox">
-          <div class="login-greeting">만나서 반가워요!</div>
-          <div class="login-avatar"><i class="fas fa-user"></i></div>
-          <button class="login-btn" onclick="openPage('loginOverlay')">로그인</button>
-          <div class="login-links">
-            <a href="#/login/reset">비밀번호 찾기</a>
-            <a href="#/login/signup">회원가입</a>
-          </div>
-        </div>
-
-        <!-- 로그인 후 상태 -->
-        <div class="is-hidden w-full" id="loginAfterBox">
-          <div class="profile-row" onclick="openPage('gradeOverlay')">
-            <span class="profile-badge" id="profileRole">학부모</span>
-            <span class="profile-name" id="profileName"></span>
-            <i class="fas fa-chevron-right profile-arrow"></i>
-          </div>
-          <div class="quick-menu">
-            <div class="quick-item" onclick="openPage('admOverlay')">
-              <i class="fas fa-file-alt"></i>
-              <span>특례전형</span>
-            </div>
-            <div class="quick-item" onclick="openPage('univOverlay')">
-              <i class="fas fa-graduation-cap"></i>
-              <span>대학별 특례</span>
-            </div>
-            <div class="quick-item" onclick="openProgram(3)">
-              <i class="fas fa-tasks"></i>
-              <span>체크리스트</span>
-            </div>
-            <div class="quick-item active" onclick="openPage('consultOverlay')">
-              <i class="fas fa-headset"></i>
-              <span>상담내역</span>
-            </div>
-            <div class="quick-item" onclick="openPage('gradeOverlay')">
-              <i class="fas fa-calculator"></i>
-              <span>해외성적</span>
-            </div>
-            <div class="quick-item" onclick="openProgram(2)">
-              <i class="fas fa-calendar-check"></i>
-              <span>특례일정</span>
-            </div>
-          </div>
-          <button class="logout-btn" onclick="logoutUser()">로그아웃</button>
-        </div>
-      </div>
-      <section class="home-dday">
-        <h2>9월 입학 접수 <a href="#/september">전체 일정 ›</a></h2>
-        <div id="homeDday"></div>
-      </section>
-    </div>
-  </div>
-
   <!-- BANNER ROW -->
   <div class="banner-row">
     <div class="banner-slider" id="bannerSlider">
@@ -76,7 +9,81 @@
       <div class="banner-arrow next" onclick="bannerNext()" role="button" aria-label="다음 배너"></div>
       <div class="banner-dots" id="bannerDots"></div>
     </div>
+    <div class="login-sidebar">
+      <!-- 로그인 전 상태 -->
+      <div class="login-before" id="loginBeforeBox">
+        <div class="login-greeting">만나서 반가워요!</div>
+        <div class="login-avatar"><i class="fas fa-user"></i></div>
+        <button class="login-btn" onclick="openPage('loginOverlay')">로그인</button>
+        <div class="login-links">
+          <a href="#/login/reset">비밀번호 찾기</a>
+          <a href="#/login/signup">회원가입</a>
+        </div>
+      </div>
+
+      <!-- 로그인 후 상태 -->
+      <div class="is-hidden w-full" id="loginAfterBox">
+        <div class="profile-row" onclick="openPage('gradeOverlay')">
+          <span class="profile-badge" id="profileRole">학부모</span>
+          <span class="profile-name" id="profileName"></span>
+          <i class="fas fa-chevron-right profile-arrow"></i>
+        </div>
+        <div class="quick-menu">
+          <div class="quick-item" onclick="openPage('admOverlay')">
+            <i class="fas fa-file-alt"></i>
+            <span>특례전형</span>
+          </div>
+          <div class="quick-item" onclick="openPage('univOverlay')">
+            <i class="fas fa-graduation-cap"></i>
+            <span>대학별 특례</span>
+          </div>
+          <div class="quick-item" onclick="openProgram(3)">
+            <i class="fas fa-tasks"></i>
+            <span>체크리스트</span>
+          </div>
+          <div class="quick-item active" onclick="openPage('consultOverlay')">
+            <i class="fas fa-headset"></i>
+            <span>상담내역</span>
+          </div>
+          <div class="quick-item" onclick="openPage('gradeOverlay')">
+            <i class="fas fa-calculator"></i>
+            <span>해외성적</span>
+          </div>
+          <div class="quick-item" onclick="openProgram(2)">
+            <i class="fas fa-calendar-check"></i>
+            <span>특례일정</span>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logoutUser()">로그아웃</button>
+      </div>
+    </div>
   </div>
+
+  <!-- 입시뉴스: 최신뉴스 + 많이 본 뉴스 (news.js) -->
+  <div class="section-row">
+    <section class="section-main" aria-label="입시뉴스">
+      <div class="section-header">
+        <h2 class="section-title">입시뉴스</h2>
+        <a class="section-tab nw-all" href="#/news">전체 기사 ›</a>
+      </div>
+      <div class="section-desc">재외국민교육정보(eduinfo.co.kr)의 최신 기사입니다. 누르면 원문이 새 창으로 열립니다.</div>
+      <div class="uc-filter nw-tabs" id="homeNewsTabs" role="group" aria-label="기사 분류"></div>
+      <div class="nw-body" id="homeNews"></div>
+    </section>
+    <section class="section-side">
+      <h2 class="side-title">많이 본 뉴스</h2>
+      <ol class="nw-rank" data-popular></ol>
+    </section>
+  </div>
+
+  <!-- 다가오는 9월 입학 접수 (september.js) -->
+  <section class="section-main home-dday">
+    <div class="section-header">
+      <h2 class="section-title">9월 입학 접수</h2>
+      <a class="section-tab nw-all" href="#/september">전체 일정 ›</a>
+    </div>
+    <div class="steps-grid" id="homeDday"></div>
+  </section>
 
   <!-- STEP SECTION -->
   <div class="section-row">

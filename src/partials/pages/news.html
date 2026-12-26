@@ -16,8 +16,16 @@
         <button type="submit" data-js aria-label="검색"><i class="fas fa-search" aria-hidden="true"></i></button>
       </form>
     </div>
+    <div class="nw-cols">
+    <div class="nw-main">
     <div class="nw-list" id="newsPageList"></div>
     <p class="nw-msg" id="newsMsg" role="status"></p>
     <button type="button" class="ok-btn line nw-more" id="newsMoreBtn" data-js hidden>기사 더 보기</button>
+    </div>
+    <aside class="nw-aside" aria-label="많이 본 뉴스와 최신뉴스">
+      <section class="uc-card"><h2 class="side-title">많이 본 뉴스</h2><ol class="nw-rank" data-popular></ol></section>
+      <section class="uc-card"><h2 class="side-title">최신뉴스</h2><ul class="nw-latest" id="newsLatest"></ul></section>
+    </aside>
+    </div>
   </div>
 </div>

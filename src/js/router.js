@@ -9,6 +9,7 @@ const BASE_TITLE = '재외국민 One Stop 서비스';
 const ROUTES = [
   { path: 'news',         page: 'newsOverlay',      title: '입시뉴스' },
   { path: 'september',    page: 'sepOverlay',       title: '9월 입학' },
+  { path: 'plan2028',     page: 'planOverlay',      title: '2028학년도 미리보기' },
   { path: 'eligibility',  page: 'systemOverlay',    title: '재외국민 제도안내' },
   { path: 'stay',         page: 'stayOverlay',      title: '해외체류기간 계산기' },
   { path: 'universities', page: 'univOverlay',      title: '대학별 특례 정보' },

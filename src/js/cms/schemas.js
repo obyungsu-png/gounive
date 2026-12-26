@@ -4,7 +4,7 @@
 import { ENDPOINT_RULES } from '../stay-rules.js';
 
 export const LINK_CHOICES = [
-  ['#/', '홈'], ['#/news', '입시뉴스'], ['#/september', '9월 입학'], ['#/eligibility', '재외국민 제도안내'], ['#/stay', '해외체류기간 계산기'], ['#/universities', '대학별 특례 정보'],
+  ['#/', '홈'], ['#/news', '입시뉴스'], ['#/september', '9월 입학'], ['#/plan2028', '2028 미리보기'], ['#/eligibility', '재외국민 제도안내'], ['#/stay', '해외체류기간 계산기'], ['#/universities', '대학별 특례 정보'],
   ['#/admissions/3year', '특례전형정보 (3년)'], ['#/admissions/12year', '특례전형정보 (12년)'], ['#/results/3year', '대학별 성적분석'],
   ['#/grades', '해외학교 성적 입력'], ['#/prepare/roadmap', '준비 로드맵'], ['#/prepare/factors', '전형요소별 준비'],
   ['#/prepare/schedule', '특례 일정'], ['#/prepare/checklist', '체크리스트'], ['#/prepare/glossary', '용어사전'],
@@ -117,6 +117,24 @@ export const COLLECTIONS = [
       { key: 'note', label: '위쪽 안내 문구', type: 'textarea', rows: 3 }
     ] },
 
+  /* ---------- 2028 미리보기 ---------- */
+  { id: 'planRows', group: '2028 미리보기', label: '대학별 2028 계획', file: 'src/data/plan-2028.json', key: 'rows', kind: 'list',
+    title: r => r.univ, sub: r => r.change || r.three || r.twelve,
+    blank: () => ({ univ: '', quota: '', three: '', twelve: '', fall: false, written: false, change: '' }),
+    fields: [
+      { key: 'univ', label: '대학', type: 'text', datalist: 'univs' },
+      { key: 'quota', label: '3년 특례 모집인원', type: 'text' },
+      { key: 'three', label: '3년 특례 전형방법 (비우면 모집 없음)', type: 'textarea', rows: 2 },
+      { key: 'twelve', label: '12년 특례 전형방법', type: 'textarea', rows: 2 },
+      { key: 'change', label: '2027학년도와 달라지는 점', type: 'textarea', rows: 2 }
+    ] },
+  { id: 'planMeta', group: '2028 미리보기', label: '기준일 · 안내 · 일정', file: 'src/data/plan-2028.json', key: '', kind: 'object',
+    fields: [
+      { key: 'updated', label: '자료 확인일', type: 'text', hint: 'YYYY-MM-DD' },
+      { key: 'note', label: '위쪽 안내 문구', type: 'textarea', rows: 3 },
+      { key: 'schedule', label: '일정', type: 'list', fields: [{ key: 'label', label: '구분', type: 'text' }, { key: 'text', label: '내용', type: 'text' }], blank: () => ({ label: '', text: '' }) }
+    ] },
+
   /* ---------- 자료실 · 재외교육기관 ---------- */
   { id: 'library', group: '자료실 · 기관', label: '자료실', file: 'src/data/library.json', key: '', kind: 'list',
     title: it => it.title, sub: it => `${it.cat} · ${it.year} · ${it.org}`,
@@ -162,7 +180,7 @@ export const COLLECTIONS = [
 /* 화면(HTML) 편집 대상 */
 export const PAGE_FILES = [
   ['src/partials/home.html', '홈 화면 (배너·공지 외 나머지)'],
-  ['src/partials/pages/news.html', '입시뉴스 (틀)'], ['src/partials/pages/september.html', '9월 입학 (틀)'],
+  ['src/partials/pages/news.html', '입시뉴스 (틀)'], ['src/partials/pages/september.html', '9월 입학 (틀)'], ['src/partials/pages/plan2028.html', '2028 미리보기 (틀)'],
   ['src/partials/pages/eligibility.html', '재외국민 제도안내'], ['src/partials/pages/stay.html', '해외체류기간 계산기 (안내 문구)'],
   ['src/partials/pages/prepare.html', '특례 준비 가이드 (로드맵·일정·용어)'], ['src/partials/pages/return.html', '귀국학생 편입학'],
   ['src/partials/pages/institutions.html', '재외교육기관 (안내 문구)'], ['src/partials/pages/library.html', '자료실 (틀)'],

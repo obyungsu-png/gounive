@@ -16,7 +16,7 @@ const sourceId = url => createHash('sha1').update(url).digest('hex').slice(0, 10
 /* 확인할 주소 목록 만들기 */
 export async function buildSources(gh) {
   const read = async path => { const f = await gh.getFile(path); return f ? JSON.parse(f.content) : null; };
-  const [extra, adm, lib] = await Promise.all([read('cms/sources.json'), read('src/data/teukrye-admissions.json'), read('src/data/library.json')]);
+  const [extra, adm, lib, sep] = await Promise.all([read('cms/sources.json'), read('src/data/teukrye-admissions.json'), read('src/data/library.json'), read('src/data/september-admissions.json')]);
   const list = [];
   const seen = new Set();
   const add = (url, title, group) => {
@@ -26,6 +26,7 @@ export async function buildSources(gh) {
   };
   (extra || []).forEach(s => add(s.url, s.title, s.group || '참조 사이트'));
   ((adm && adm.rows) || []).forEach(r => add(r.url, `${r.univ} ${r.type} 특례 · ${r.source || '모집요강'}`, '특례전형 모집요강'));
+  ((sep && sep.rows) || []).forEach(r => add(r.url, `${r.univ} 9월 입학 · ${r.source || '모집요강'}`, '9월 입학 모집요강'));
   (lib || []).forEach(it => add(it.url, it.title, '자료실'));
   return list;
 }

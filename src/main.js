@@ -45,6 +45,7 @@ import './js/cms-entry.js';
 import './js/library.js';
 import './js/news.js';
 import './js/september.js';
+import './js/plan-2028.js';
 import './js/search.js';
 import { openAiHelper } from './js/ai-tutor.js';
 import { switchNewsTab, newsMore } from './js/home.js';

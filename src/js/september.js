@@ -36,11 +36,11 @@ function renderSeptember() {
   $('sepNote').textContent = september.note;
   $('sepUpdated').textContent = `${september.updated} 기준`;
 
-  /* 홈 오른쪽의 '다가오는 접수' */
+  /* 홈의 '9월 입학 접수' */
   $('homeDday').innerHTML = open.length
     ? open.slice(0, 4).map(r => {
       const st = applyState(r);
-      return `<a class="home-dday-item" href="#/september"><b>${escapeHtml(title(r))}</b><span class="sep-dday ${st.state}">${st.label}</span><small>${escapeHtml(r.apply)}</small></a>`;
+      return `<a class="step-card home-dday-item" href="#/september"><span class="sep-dday ${st.state}">${st.label}</span><span class="step-sub">${escapeHtml(r.name)}</span><b class="step-name">${escapeHtml(title(r))}</b><small>${escapeHtml(r.apply)}</small></a>`;
     }).join('')
     : '<p class="home-dday-empty">지금 예정된 확정 일정이 없어요.</p>';
 }

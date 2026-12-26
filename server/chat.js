@@ -7,6 +7,7 @@
 import { makeClient, friendly } from './ai.js';
 import admissions from '../src/data/teukrye-admissions.json' with { type: 'json' };
 import september from '../src/data/september-admissions.json' with { type: 'json' };
+import plan from '../src/data/plan-2028.json' with { type: 'json' };
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
 export const LIMITS = { turns: 20, chars: 1500, maxTokens: 1500 };
@@ -17,6 +18,7 @@ const PAGES = `사이트 화면 주소 (답변에 링크로 안내할 때 이 �
 - [대학별 특례 정보](#/universities)
 - [특례전형정보 3년](#/admissions/3year), [특례전형정보 12년](#/admissions/12year): 대학별 모집인원·전형방법·일정
 - [9월 입학](#/september): 12년 특례·외국고전형 가을학기 접수 일정
+- [2028학년도 미리보기](#/plan2028): 대학별 2028 전형방법, 필답고사 보는 대학, 달라지는 점
 - [입시뉴스](#/news)
 - [대학별 성적분석](#/results)
 - [해외학교 성적 입력](#/grades)
@@ -43,7 +45,10 @@ ${JSON.stringify({ common: admissions.common, univs: admissions.univs, rows: adm
 
 위 데이터는 3월 입학 기준입니다. 아래는 ${september.year}년 9월 입학 데이터입니다 (업데이트 ${september.updated}). ${september.note}
 상태가 '작년 일정'인 날짜는 반드시 2026년 일정이라고 밝히고, 올해 날짜로 말하지 마세요.
-${JSON.stringify(september.rows)}`;
+${JSON.stringify(september.rows)}
+
+아래는 ${plan.year}학년도 대학별 계획입니다 (${plan.source}). ${plan.note} (three: 3년 특례, twelve: 12년 특례, fall: 9월 입학 모집, written: 3년 특례 필답고사)
+${JSON.stringify({ schedule: plan.schedule, rows: plan.rows })}`;
 
 /* 요청 검사: [{ role: 'user'|'assistant', content }] 형식, 마지막은 user, 길이 제한 */
 export function cleanMessages(input) {

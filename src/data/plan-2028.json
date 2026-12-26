@@ -1,0 +1,34 @@
+{
+  "year": 2028,
+  "updated": "2026-12-26",
+  "source": "한국대학교육협의회 「2028학년도 재외국민과 외국인 특별전형 시행계획 주요사항」 (재외교육기관포털 2026. 12. 9. 게시)",
+  "url": "https://okep.moe.go.kr/board/view.do?board_manager_seq=16&board_seq=42261&menu_seq=22",
+  "note": "대학이 2026. 10. 22.까지 낸 계획을 정리한 자료라 바뀔 수 있습니다. 최종 내용은 2027년에 나오는 대학별 모집요강으로 확인하세요.",
+  "schedule": [
+    { "label": "3년 특례 원서접수", "text": "2027. 7. 5.(월) ~ 7. 9.(금) 또는 9. 20.(월) ~ 9. 23.(목) 중 3일 이상 (대학이 선택)" },
+    { "label": "3년 특례 합격 발표", "text": "2027. 12. 21.(화)까지" },
+    { "label": "3년 특례 등록", "text": "2027. 12. 22.(수) ~ 12. 24.(금), 충원 합격 통보 12. 26. ~ 12. 30." },
+    { "label": "12년 특례 3월 입학", "text": "접수부터 등록까지 2027. 7. 5. ~ 2028. 2. 29. 안에서 대학이 정함" },
+    { "label": "12년 특례 9월 입학", "text": "접수부터 등록까지 2028. 3. 1. ~ 8. 31. 안에서 대학이 정함" }
+  ],
+  "rows": [
+    { "univ": "서울대학교", "quota": "", "three": "", "twelve": "1단계 서류 100% → 2단계 면접 100% (경영·예체능 등은 다름)", "fall": true, "written": false, "change": "2단계에 면접이 표시됨 (2027학년도는 필요할 때만 화상면접)" },
+    { "univ": "연세대학교(서울)", "quota": "71명", "three": "1단계 서류 100% (3배수) → 2단계 서류 60% + 면접 40%", "twelve": "서류 100%", "fall": true, "written": false, "change": "3년: 면접 30% → 40%, 인성면접 → 제시문 기반 면접. 12년: 한국어·영어 수업 이수 증명 서류 필수 (의·치·간호·약학, 글로벌인재대학 제외)" },
+    { "univ": "고려대학교(서울)", "quota": "78명", "three": "1단계 서류 100% → 2단계 1단계 70% + 면접 30%", "twelve": "서류 100%", "fall": true, "written": false, "change": "" },
+    { "univ": "성균관대학교", "quota": "69명", "three": "서류 100% (의예과는 2단계 면접 30%)", "twelve": "서류 100% (의예과는 2단계 면접 30%, 스포츠과학과는 2단계 있음)", "fall": true, "written": false, "change": "" },
+    { "univ": "한양대학교(서울)", "quota": "56명", "three": "1단계 서류 100% → 2단계 1단계 80% + 서류 20%", "twelve": "서류 100% (음악대학·무용학과는 별도 평가)", "fall": true, "written": false, "change": "3년 모집인원 57명 → 56명" },
+    { "univ": "한양대학교 ERICA", "quota": "41명", "three": "1단계 서류 100% → 2단계 서류 100% (약학과는 면접 30%, 실용음악학과는 면접 100%)", "twelve": "1·2단계 모두 면접 100%", "fall": false, "written": false, "change": "" },
+    { "univ": "서강대학교", "quota": "31명", "three": "서류 100%", "twelve": "서류 100%", "fall": true, "written": false, "change": "" },
+    { "univ": "중앙대학교", "quota": "88명", "three": "서류 100% (의학부·약학부는 2단계 면접 40%)", "twelve": "서류 100% (의학부·약학부는 2단계 면접 40%)", "fall": true, "written": false, "change": "" },
+    { "univ": "경희대학교", "quota": "95명", "three": "서류 100%", "twelve": "면접 100% (한의예과·약학과는 1단계 서류 → 2단계 면접 30%)", "fall": true, "written": false, "change": "3년: 필답고사 100% → 서류 100%. 12년: 한의예과·약학과 단계별 전형" },
+    { "univ": "한국외국어대학교", "quota": "67명", "three": "서류 100%", "twelve": "면접 100%", "fall": false, "written": false, "change": "" },
+    { "univ": "이화여자대학교", "quota": "63명", "three": "서류 100% (의예·약학·미래산업약학은 2단계 면접 30%)", "twelve": "서류 100% (의예·약학·미래산업약학은 2단계 면접 30%)", "fall": true, "written": false, "change": "" },
+    { "univ": "서울시립대학교", "quota": "", "three": "", "twelve": "서류 100%", "fall": false, "written": false, "change": "" },
+    { "univ": "세종대학교", "quota": "50명", "three": "필답고사 100%", "twelve": "서류 100%", "fall": false, "written": true, "change": "" },
+    { "univ": "숙명여자대학교", "quota": "43명", "three": "필답고사 100% (예체능은 필답 40% + 면접 60%)", "twelve": "서류 100% (예체능은 면접 100%)", "fall": false, "written": true, "change": "" },
+    { "univ": "홍익대학교(서울)", "quota": "48명", "three": "1단계 필답 100% → 2단계 필답 80% + 서류 20% (미술·디자인·공예는 필답 60% + 면접 40%)", "twelve": "서류 100% (미술·디자인·공예는 서류 60% + 면접 40%)", "fall": false, "written": true, "change": "" },
+    { "univ": "아주대학교", "quota": "", "three": "필답고사 100% (의학·간호·약학은 2단계 면접 40%)", "twelve": "면접 100% (의학·약학은 1단계 필답 → 2단계 면접 40%)", "fall": false, "written": true, "change": "" },
+    { "univ": "인하대학교", "quota": "", "three": "필답고사 100% (의예과는 2단계 면접 40%)", "twelve": "서류 100%", "fall": false, "written": true, "change": "" },
+    { "univ": "한국항공대학교", "quota": "16명", "three": "필답고사 100%", "twelve": "서류 100%", "fall": true, "written": true, "change": "" }
+  ]
+}

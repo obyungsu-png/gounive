@@ -1,0 +1,28 @@
+<div class="info-overlay" id="planOverlay">
+  <div class="info-topbar">
+    <i class="fas fa-home clickable" onclick="showHome()"></i>
+    <span class="bc-sep">›</span><a href="#/admissions/3year">대학/전형</a>
+    <span class="bc-sep">›</span><span class="bc-cur">2028학년도 미리보기</span>
+    <button class="info-close-btn" onclick="showHome()"><i class="fas fa-home"></i> 홈으로</button>
+  </div>
+  <div class="info-hero">
+    <h1>2028학년도 특례 미리보기</h1>
+    <div class="ok-hero-sub">2028년 3월·9월 입학을 준비하는 학생을 위한 대학별 계획입니다.</div>
+  </div>
+  <div class="ok-wrap">
+    <div class="ok-intro"><span id="planNote"></span></div>
+    <h2 class="ok-section-title">일정</h2>
+    <div class="stay-table-wrap"><table class="ok-table"><tbody id="planSchedule"></tbody></table></div>
+    <h2 class="ok-section-title">2027학년도와 달라지는 대학</h2>
+    <div class="sep-list" id="planChanges"></div>
+    <h2 class="ok-section-title">대학별 전형방법</h2>
+    <div class="uc-filter plan-filter" id="planFilter" role="group" aria-label="대학 고르기"></div>
+    <div class="stay-table-wrap">
+      <table class="ok-table plan-table">
+        <thead><tr><th>대학</th><th>3년 특례</th><th>12년 특례</th><th>9월 입학</th></tr></thead>
+        <tbody id="planRows"></tbody>
+      </table>
+    </div>
+    <div class="note-text" id="planSource"></div>
+  </div>
+</div>

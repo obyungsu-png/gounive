@@ -152,6 +152,17 @@ export const COLLECTIONS = [
       { key: 'source', label: '출처 설명 (쪽 번호)', type: 'text' },
       { key: 'article', label: '관련 기사 id (선택)', type: 'text' }
     ] },
+  { id: 'ohsForms', group: '해외고 전형', label: '대학별 대체 서식', file: 'src/data/overseas-high.json', key: 'forms', kind: 'list',
+    title: r => r.univ, sub: r => `${r.need} · ${r.count}`,
+    blank: () => ({ univ: '', need: '선택', count: '', limit: 0, proof: '', memo: '' }),
+    fields: [
+      { key: 'univ', label: '대학', type: 'text' },
+      { key: 'need', label: '제출', type: 'select', options: ['필수', '해당자', '선택'] },
+      { key: 'count', label: '활동 개수', type: 'text' },
+      { key: 'limit', label: '활동마다 글자 수 (모르면 0)', type: 'number' },
+      { key: 'proof', label: '증빙 분량', type: 'text' },
+      { key: 'memo', label: '알아 둘 점', type: 'textarea', rows: 2 }
+    ] },
   { id: 'ohsFaqs', group: '해외고 전형', label: '자주 묻는 질문', file: 'src/data/overseas-high.json', key: 'faqs', kind: 'list',
     title: x => x.q, sub: x => x.a, blank: () => ({ q: '', a: '' }),
     fields: [

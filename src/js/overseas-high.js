@@ -1,6 +1,7 @@
 /* ===== 해외고 전형 — 데이터: src/data/overseas-high.json (CMS에서 편집) ===== */
 import data from '../data/overseas-high.json';
 import { escapeHtml } from './ui.js';
+import { checkActivity } from './record-form.js';
 
 const $ = id => document.getElementById(id);
 const GROUPS = ['전체', '해외고 전용', '수시 종합', '과학기술 대학'];
@@ -39,6 +40,25 @@ $('ohsDocs').innerHTML = data.docs.map(x => `<div><dt>${escapeHtml(x.name)}</dt>
 $('ohsSteps').innerHTML = data.steps.map(x => `<li><b>${escapeHtml(x.when)}</b><span>${escapeHtml(x.what)}</span></li>`).join('');
 $('ohsNext').innerHTML = data.next.map(x => `<li><strong>${escapeHtml(x.univ)}</strong> ${escapeHtml(x.what)} <a class="text-brand" href="${escapeHtml(x.url)}" target="_blank" rel="noopener">${escapeHtml(x.source)}</a></li>`).join('');
 $('ohsFaqs').innerHTML = data.faqs.map(x => `<details><summary>${escapeHtml(x.q)}</summary><p>${escapeHtml(x.a)}</p></details>`).join('');
+/* 대체 서식: 비교표 + 써 보기 */
+$('ohsForms').innerHTML = `<table><thead><tr>${['대학', '제출', '활동 개수', '글자 수', '증빙', '알아 둘 점'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${data.forms.map(r => `<tr><th scope="row">${escapeHtml(r.univ)}</th><td>${r.need === '필수' ? '<strong class="ohs-must">필수</strong>' : escapeHtml(r.need)}</td>${[r.count, r.limit ? `활동마다 ${r.limit}자` : '', r.proof, r.memo].map(v => `<td>${v ? escapeHtml(v) : '-'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const LIMITS = [...new Set(data.forms.map(r => Number(r.limit)).filter(Boolean))].sort((a, b) => a - b);
+let limit = LIMITS[0];
+function drawCheck() {
+  const { count, over, found } = checkActivity($('ohsText').value, limit);
+  $('ohsLimit').innerHTML = LIMITS.map(n => `<button type="button" data-js data-limit="${n}" class="${n === limit ? 'active' : ''}" aria-pressed="${n === limit}">${n}자 (${escapeHtml(data.forms.filter(r => Number(r.limit) === n).map(r => r.univ.replace(/대학교.*$/, '대')).join(', '))})</button>`).join('');
+  $('ohsCheck').innerHTML = `<b class="${over ? 'over' : ''}">${count} / ${limit}자${over ? ` · ${over}자 넘음` : ''}</b>${found.map(x => `<p>쓸 수 없는 내용일 수 있습니다 (${escapeHtml(x.label)}): ${escapeHtml(x.words.join(', '))}</p>`).join('')}`;
+}
+$('ohsText').addEventListener('input', drawCheck);
+$('ohsLimit').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  limit = Number(b.dataset.limit);
+  drawCheck();
+  $('ohsLimit').querySelector('.active').focus();
+});
+drawCheck();
+
 $('ohsFilter').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;

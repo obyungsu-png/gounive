@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { isNewsUrl, pageNumbers, rankOwn, NEWS_CATS } from '../src/js/news-feed.js';
 import { parsePopular } from '../server/popular.js';
+import { checkActivity } from '../src/js/record-form.js';
 import { applyState, upcoming, kstToday } from '../src/js/dday.js';
 
 const read = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
@@ -56,6 +57,14 @@ test('해외고 전형 데이터: 분류·출처·기사 연결이 올바름', (
   }
   assert.ok(routes.every(x => x.link.startsWith('#/') && (!x.link.startsWith('#/news/') || ids.includes(x.link.slice(7)))));
   assert.ok([rules, docs, steps, faqs, next].every(l => l.length && l.every(x => Object.values(x).every(Boolean))));
+});
+
+test('대체 서식: 띄어쓰기 포함 글자 수, 쓸 수 없는 말', () => {
+  assert.deepEqual(checkActivity('환경 동아리\n활동', 50), { count: 8, over: 0, found: [] });
+  assert.equal(checkActivity('가'.repeat(53), 50).over, 3);
+  assert.deepEqual(checkActivity('TOEFL 110점, 수학 올림피아드 참가', 50).found.map(x => x.label), ['공인어학성적', '교외 대회·수상']);
+  const { forms, rows } = read('src/data/overseas-high.json');
+  assert.ok(forms.every(x => rows.some(r => r.univ === x.univ) && ['필수', '해당자', '선택'].includes(x.need) && x.count && Number.isInteger(x.limit)));
 });
 
 test('많이 본 뉴스: 순위 칸의 eduinfo 기사만 순서대로', () => {

@@ -84,7 +84,7 @@ function render(a) {
       <p>대학과 공공기관이 공개한 자료를 직접 읽고 정리했습니다. 소제목 옆 번호는 아래 출처의 순서입니다. 지원하기 전에 원문을 꼭 확인하세요.</p>
       <ol>${a.sources.map(x => `<li>${outer(x.url, x.title)}<span>${escapeHtml(x.pages)}</span></li>`).join('')}</ol>
     </section>
-    <div class="art-links"><a class="ok-btn" href="#/news">뉴스 목록</a><a class="ok-btn line" href="#/plan2028">2028 미리보기</a><a class="ok-btn line" href="#/stay">해외체류기간 계산하기</a></div>`;
+    <div class="art-links"><a class="ok-btn" href="#/news">뉴스 목록</a>${a.cat === '해외고' ? '<a class="ok-btn line" href="#/overseas-high">해외고 전형 한눈에 보기</a>' : '<a class="ok-btn line" href="#/plan2028">2028 미리보기</a>'}<a class="ok-btn line" href="#/stay">해외체류기간 계산하기</a></div>`;
 }
 
 onRouteEnter('articleOverlay', id => {

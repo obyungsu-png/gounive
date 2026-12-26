@@ -23,10 +23,17 @@ function card(r) {
       </div>
       <div class="uc-track">
         ${st ? `<div class="sep-dday ${st.state}">${st.label}</div>` : ''}
-        <dl>${line('원서접수', r.apply)}${line('서류', r.docs)}${line('발표', r.result)}${line('모집인원', r.quota)}${line('전형방법', r.method)}${line('참고', r.memo)}</dl>
+        <dl>${line('원서접수', r.apply)}${line('서류', r.docs)}${line('발표', r.result)}${line('모집인원', r.quota)}${line('전형방법', r.method)}${line('어학 성적', r.lang)}${line('작년 지원자', r.applicants)}${line('참고', r.memo)}</dl>
         <div class="sep-links">${link(r.url, /\.pdf$/i.test(r.url) ? '모집요강' : '입학처')}${articleLink(r.article)}<span class="sep-source">출처: ${escapeHtml(r.source)}</span></div>
       </div>
     </article>`;
+}
+
+/* 한눈에 비교 표 */
+function compare(rows) {
+  const head = ['대학', '원서접수', '전형방법', '어학 성적', '작년 지원자'];
+  const cell = v => `<td>${v ? escapeHtml(v) : '-'}</td>`;
+  return `<table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${escapeHtml(title(r))}<span class="sep-badge ${badgeClass(r.status)}">${escapeHtml(r.status)}</span></th>${cell(r.apply)}${cell(r.method)}${cell(r.lang)}${cell(r.applicants)}</tr>`).join('')}</tbody></table>`;
 }
 
 function renderSeptember() {
@@ -35,6 +42,10 @@ function renderSeptember() {
   const closed = fixed.filter(r => !open.includes(r));
   $('sepFixed').innerHTML = [...open, ...closed].map(card).join('');
   $('sepRef').innerHTML = september.rows.filter(r => !fixed.includes(r)).map(card).join('');
+  $('sepCompare').innerHTML = compare([...open, ...september.rows.filter(r => !fixed.includes(r) && r.apply)]);
+  $('sepSteps').innerHTML = september.steps.map(x => `<li><b>${escapeHtml(x.when)}</b><span>${escapeHtml(x.what)}</span></li>`).join('');
+  $('sepCampuses').innerHTML = september.campuses.map(c => `<div><dt>${escapeHtml(c.region)}</dt><dd>${escapeHtml(c.univs)}</dd></div>`).join('');
+  $('sepCampusNote').innerHTML = `${escapeHtml(september.campusNote)} ${link(september.campusUrl, '시행계획 원문')}`;
   $('sepNote').textContent = september.note;
   $('sepUpdated').textContent = `${september.updated} 기준`;
 

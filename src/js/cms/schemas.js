@@ -93,7 +93,7 @@ export const COLLECTIONS = [
   /* ---------- 9월 입학 ---------- */
   { id: 'sepRows', group: '9월 입학', label: '대학별 9월 입학 일정', file: 'src/data/september-admissions.json', key: 'rows', kind: 'list',
     title: r => [r.univ, r.round, r.name].filter(Boolean).join(' · '), sub: r => [r.status, r.apply].filter(Boolean).join(' · '),
-    blank: () => ({ univ: '', name: '12년 특례', round: '', status: '2027 확정', start: '', end: '', apply: '', docs: '', result: '', quota: '', method: '', memo: '', url: '', source: '', article: '' }),
+    blank: () => ({ univ: '', name: '12년 특례', round: '', status: '2027 확정', start: '', end: '', apply: '', docs: '', result: '', quota: '', method: '', lang: '', applicants: '', memo: '', url: '', source: '', article: '' }),
     fields: [
       { key: 'univ', label: '대학 (대학 목록의 이름과 같게)', type: 'text', datalist: 'univs' },
       { key: 'name', label: '전형명', type: 'text' },
@@ -106,15 +106,31 @@ export const COLLECTIONS = [
       { key: 'result', label: '합격자 발표', type: 'text' },
       { key: 'quota', label: '모집인원', type: 'text' },
       { key: 'method', label: '전형방법', type: 'text' },
+      { key: 'lang', label: '어학 성적', type: 'text', hint: '예: 필수: TOPIK 3급 이상' },
+      { key: 'applicants', label: '작년 지원자', type: 'text', hint: '예: 854명 (2025년 930명)' },
       { key: 'memo', label: '참고', type: 'textarea', rows: 2 },
       { key: 'url', label: '모집요강 주소', type: 'url' },
       { key: 'source', label: '출처 설명', type: 'text' },
       { key: 'article', label: '관련 기사 주소', type: 'url' }
     ] },
+  { id: 'sepSteps', group: '9월 입학', label: '시기별 할 일', file: 'src/data/september-admissions.json', key: 'steps', kind: 'list',
+    title: x => x.when, sub: x => x.what, blank: () => ({ when: '', what: '' }),
+    fields: [
+      { key: 'when', label: '시기', type: 'text' },
+      { key: 'what', label: '할 일', type: 'textarea', rows: 2 }
+    ] },
+  { id: 'sepCampuses', group: '9월 입학', label: '지역별 모집 대학', file: 'src/data/september-admissions.json', key: 'campuses', kind: 'list',
+    title: x => x.region, sub: x => x.univs, blank: () => ({ region: '', univs: '' }),
+    fields: [
+      { key: 'region', label: '지역', type: 'text' },
+      { key: 'univs', label: '대학 (쉼표로 나눔)', type: 'textarea', rows: 2 }
+    ] },
   { id: 'sepMeta', group: '9월 입학', label: '기준일 · 안내', file: 'src/data/september-admissions.json', key: '', kind: 'object',
     fields: [
       { key: 'updated', label: '자료 기준일', type: 'text', hint: 'YYYY-MM-DD' },
-      { key: 'note', label: '위쪽 안내 문구', type: 'textarea', rows: 3 }
+      { key: 'note', label: '위쪽 안내 문구', type: 'textarea', rows: 3 },
+      { key: 'campusNote', label: '지역별 목록 안내 문구', type: 'textarea', rows: 2 },
+      { key: 'campusUrl', label: '지역별 목록 출처 주소', type: 'url' }
     ] },
 
   /* ---------- 입시뉴스 ---------- */

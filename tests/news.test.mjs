@@ -34,13 +34,15 @@ test('접수 상태: 시작 전 · 접수 중 · 마감일 · 마감 후, 한국
 });
 
 test('9월 입학 데이터: 확정 행만 날짜가 있고 형식·주소가 올바름', () => {
-  const { rows } = read('src/data/september-admissions.json');
+  const { rows, steps, campuses } = read('src/data/september-admissions.json');
+  assert.ok(steps.length && steps.every(x => x.when && x.what));
+  assert.equal(campuses.flatMap(c => c.univs.split(', ')).length, 49);
   for (const r of rows) {
     assert.equal(!!(r.start && r.end), r.status === '2027 확정', r.univ);
     if (r.start) assert.ok(/^\d{4}-\d\d-\d\d$/.test(r.start) && r.start <= r.end, r.univ);
     assert.match(r.url, /^https:\/\//);
   }
-  assert.deepEqual(upcoming(rows, '2027-03-12').map(r => r.univ + r.round), ['한국항공대학교1차', '한국항공대학교2차']);
+  assert.deepEqual(upcoming(rows, '2027-03-12').map(r => r.univ + r.round), ['한국항공대학교1차', '한국항공대학교2차', '경동대학교']);
 });
 
 test('많이 본 뉴스: 순위 칸의 eduinfo 기사만 순서대로', () => {

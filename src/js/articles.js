@@ -7,7 +7,7 @@ import { onRouteEnter } from './router.js';
 export { articles };
 const $ = id => document.getElementById(id);
 export const hashOf = a => `#/news/${a.id}`;
-export const ownArticleFor = url => articles.find(a => (a.news || '').split('\n').includes(url));
+export const ownArticleFor = url => url && articles.find(a => (a.news || '').split('\n').includes(url));
 
 /* 분류와 검색어로 고른 기사 (검색어의 모든 단어가 들어 있어야 함) */
 export function findArticles(cat = '', search = '') {
@@ -17,7 +17,7 @@ export function findArticles(cat = '', search = '') {
 
 /* ---------- 네모 카드: 대학 이름과 핵심 숫자 (공식 엠블럼 대신 색으로 구분) ---------- */
 const UNIV_COLORS = {
-  '연세대': '#0b3b82', '고려대': '#8b1030', '서울대': '#1d3b78', '성균관대': '#1b5e3a', '한양대': '#15508a', '한양대 ERICA': '#22647f',
+  '연세대': '#0b3b82', '연세대 미래': '#0b3b82', '고려대': '#8b1030', '서울대': '#1d3b78', '성균관대': '#1b5e3a', '한양대': '#15508a', '한양대 ERICA': '#22647f',
   '서강대': '#a01e2b', '중앙대': '#1b569c', '경희대': '#8a1d2d', '한국외대': '#1f4e5f', '이화여대': '#00563f', '건국대': '#1c5e34',
   '동국대': '#a34a16', '국민대': '#24478f', '숭실대': '#17607a', '숙명여대': '#1d4a9e', '세종대': '#a3222f', '홍익대': '#273f8a',
   'KAIST': '#10489e', '한국항공대': '#1b3f75', '서울시립대': '#1d5f9b'
@@ -26,7 +26,7 @@ const CAT_COLORS = { '경쟁률': '#b84a0b', '2028 변화': '#6a3f9c', '준비·
 export function card(a, cls = '') {
   const [big, small] = (a.thumb || '').split('|');
   const len = big.length > 9 ? ' long' : '';
-  return `<span class="nw-card${len} ${cls}" style="background-color:${UNIV_COLORS[a.univ] || CAT_COLORS[a.cat] || '#17756c'}" aria-hidden="true"><em>${escapeHtml(a.univ)}</em><strong>${escapeHtml(big)}</strong><small>${escapeHtml(small || '')}</small></span>`;
+  return `<span class="nw-card${len} ${cls}" style="--c:${UNIV_COLORS[a.univ] || CAT_COLORS[a.cat] || '#17756c'}" aria-hidden="true"><em>${escapeHtml(a.univ)}</em><strong>${escapeHtml(big)}</strong><small>${escapeHtml(small || '')}</small></span>`;
 }
 export const day = a => `<time datetime="${escapeHtml(a.date)}">${escapeHtml(a.date.replace(/-/g, '.'))}</time>`;
 

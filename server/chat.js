@@ -48,6 +48,7 @@ ${JSON.stringify({ common: admissions.common, univs: admissions.univs, rows: adm
 위 데이터는 3월 입학 기준입니다. 아래는 ${september.year}년 9월 입학 데이터입니다 (업데이트 ${september.updated}). ${september.note}
 상태가 '작년 일정'인 날짜는 반드시 2026년 일정이라고 밝히고, 올해 날짜로 말하지 마세요.
 ${JSON.stringify(september.rows)}
+9월에 12년 특례를 뽑는 캠퍼스 (${september.campusNote}): ${JSON.stringify(september.campuses)}
 
 아래는 ${plan.year}학년도 대학별 계획입니다 (${plan.source}). ${plan.note} (three: 3년 특례, twelve: 12년 특례, fall: 9월 입학 모집, written: 3년 특례 필답고사)
 ${JSON.stringify({ schedule: plan.schedule, rows: plan.rows })}`;

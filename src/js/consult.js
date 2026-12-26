@@ -108,7 +108,7 @@ document.getElementById('consultTitle').addEventListener('input', drawSimilar);
 if (!Store.isServer) {
   document.querySelectorAll('[data-demo-note]').forEach(el => {
     el.hidden = false;
-    el.textContent = '지금은 준비 중이라 질문이 이 기기에만 저장되고 운영자에게 전달되지 않습니다. 급한 질문은 AI 도우미나 대교협 1600-1615를 이용해 주세요.';
+    el.textContent = '지금은 준비 중이라 질문이 이 기기에만 저장되고 운영자에게 전달되지 않습니다. 상담은 위챗을 이용해 주세요.';
   });
 }
 

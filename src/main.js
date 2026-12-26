@@ -40,6 +40,7 @@ import { loginUser, signupUser, requestPasswordReset, saveNewPassword, logoutUse
 import { switchPolicyTab } from './js/policy.js';
 import './js/faq.js';
 import { setConsultTab, openConsultForm, closeConsultForm, submitConsult } from './js/consult.js';
+import { openWechat, closeWechat, copyWechat } from './js/wechat.js';
 import './js/stay-calc.js';
 import './js/univ-info.js';
 import './js/cms-entry.js';
@@ -62,7 +63,7 @@ Object.assign(window, {
   openProgram, switchProgramTab, resetChecklist, resetOverseasGrades,
   setAdmType, renderAdmTable, resetAdmFilters,
   loginUser, signupUser, requestPasswordReset, saveNewPassword, logoutUser, withdrawUser, switchPolicyTab,
-  setConsultTab, openConsultForm, closeConsultForm, submitConsult,
+  setConsultTab, openConsultForm, closeConsultForm, submitConsult, openWechat, closeWechat, copyWechat,
   switchNewsTab, newsMore, openAiHelper
 });
 

@@ -96,5 +96,24 @@
     {"univ":"POSTECH","what":"학교생활기록부가 대체 서식을 대신합니다. 원본과 이름을 가린 것을 함께 냅니다.","url":"https://adm-u.postech.ac.kr/wp-content/uploads/2025/05/2027%ED%95%99%EB%85%84%EB%8F%84_POSTECH_%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_web.pdf","source":"2027 모집요강 34쪽"},
     {"univ":"서강대학교","what":"2026년 9월 1일 뒤에 발급한 학교생활기록부를 냅니다.","url":"https://admission.sogang.ac.kr/upload/GUIDES/20260609163807KP38K2.pdf","source":"2027 수시 모집요강 18, 31쪽"},
     {"univ":"서울시립대학교","what":"합격하면 졸업증명서만 냅니다. 아포스티유는 필요 없습니다.","url":"https://file.uos.ac.kr/upload/admission/2027%ED%95%99%EB%85%84%EB%8F%84%20%EC%88%98%EC%8B%9C%EB%AA%A8%EC%A7%91%20%EC%8B%A0%EC%9E%85%EC%83%9D%20%EB%AA%A8%EC%A7%91%EC%9A%94%EA%B0%95_260831.pdf","source":"2027 수시 모집요강 17쪽"}
+  ],
+  "results": [
+    {"univ":"연세대학교(서울)","total":611,"susi":79,"jeongsi":1,"special":531,"where":"학생부종합 대학 자체 기준 전형 207명 중 78명(국제형이 들어가는 구분), 실기 1명. 학생부종합 일반전형 652명 중에는 0명"},
+    {"univ":"한동대학교","total":92,"susi":55,"jeongsi":0,"special":37,"where":"학생부종합 대학 자체 기준 전형 231명 중 53명, 종합 일반전형 2명"},
+    {"univ":"국민대학교","total":200,"susi":8,"jeongsi":1,"special":191,"where":"특기자 60명 중 7명, 학생부종합 일반전형 684명 중 1명"},
+    {"univ":"동국대학교(서울)","total":191,"susi":3,"jeongsi":0,"special":188,"where":"학생부종합 일반전형 630명 중 3명"},
+    {"univ":"POSTECH","total":3,"susi":3,"jeongsi":0,"special":0,"where":"학생부종합 일반전형 288명 중 3명"},
+    {"univ":"성균관대학교","total":575,"susi":2,"jeongsi":0,"special":573,"where":"학생부종합 일반전형 998명 중 2명"},
+    {"univ":"서울대학교","total":79,"susi":1,"jeongsi":1,"special":77,"where":"학생부종합 일반전형 1,432명 중 1명"},
+    {"univ":"이화여자대학교","total":253,"susi":1,"jeongsi":1,"special":251,"where":"학생부종합 일반전형 1,106명 중 1명"},
+    {"univ":"중앙대학교(서울)","total":294,"susi":1,"jeongsi":1,"special":292,"where":"학생부종합 일반전형 798명 중 1명"},
+    {"univ":"한국외국어대학교","total":288,"susi":1,"jeongsi":0,"special":287,"where":"기회균형 187명 중 1명. 학생부종합 일반전형 1,034명 중에는 0명"},
+    {"univ":"UNIST","total":1,"susi":1,"jeongsi":0,"special":0,"where":"학생부종합 일반전형 282명 중 1명"},
+    {"univ":"한양대학교(서울)","total":404,"susi":0,"jeongsi":2,"special":402,"where":"없음"},
+    {"univ":"서강대학교","total":324,"susi":0,"jeongsi":0,"special":324,"where":"없음"},
+    {"univ":"인하대학교","total":135,"susi":0,"jeongsi":0,"special":135,"where":"없음"},
+    {"univ":"숭실대학교","total":128,"susi":0,"jeongsi":1,"special":127,"where":"없음"},
+    {"univ":"서울시립대학교","total":39,"susi":0,"jeongsi":0,"special":39,"where":"없음"},
+    {"univ":"KAIST","total":14,"susi":0,"jeongsi":0,"special":14,"where":"없음. 9월에 입학하는 외국고전형은 이 표에 들어 있지 않음"}
   ]
 }

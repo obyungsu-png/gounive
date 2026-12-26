@@ -12,10 +12,10 @@
     <div class="consult-stats">
       <div class="consult-stat"><div class="stat-label">상담 분야</div><div class="stat-value">8개</div></div>
       <div class="consult-stat"><div class="stat-label">상담 대상</div><div class="stat-value black">3특·12특·해외고</div></div>
-      <div class="consult-stat"><div class="stat-label">전화상담(대교협)</div><div class="stat-value">1600-1615</div></div>
+      <div class="consult-stat"><div class="stat-label">상담 방법</div><div class="stat-value">위챗·게시판</div></div>
       <div class="consult-stat"><div class="stat-label">상담비용</div><div class="stat-value black">무료</div></div>
     </div>
-    <div class="consult-banner"><span>특례 자격·해외고 전형·서류·필답·면접, 궁금한 점을 남겨주세요!</span><a href="#" onclick="openConsultForm();return false;">질문하기 ›</a></div>
+    <div class="consult-banner"><span>특례 자격·해외고 전형·서류·필답·면접, 궁금한 점을 남겨주세요!</span><span class="consult-actions"><a href="#" onclick="openConsultForm();return false;">질문하기 ›</a><a href="#" onclick="openWechat();return false;"><i class="fab fa-weixin" aria-hidden="true"></i> 상담 신청하기 ›</a></span></div>
     <div class="qa-tabs" id="qaTabs" role="group" aria-label="입시상담 화면">
       <button type="button" onclick="setConsultTab(0)">자주 묻는 질문</button>
       <button type="button" onclick="setConsultTab(1)">내 질문</button>
@@ -30,8 +30,8 @@
       <p class="qa-count" id="faqCount" role="status"></p>
       <div class="ohs-faqs" id="faqList"></div>
       <div class="qa-ask">
-        <div><b>찾는 답이 없나요?</b><p>로그인하면 직접 질문할 수 있습니다. 바로 답이 필요하면 AI 도우미에게 물어보세요.</p></div>
-        <div class="qa-ask-btns"><button type="button" class="ok-btn" onclick="openConsultForm()">질문하기</button><button type="button" class="ok-btn line" onclick="openAiHelper()">AI 도우미</button></div>
+        <div><b>찾는 답이 없나요?</b><p>위챗으로 상담을 신청하거나, 로그인하고 질문을 남길 수 있습니다. 바로 답이 필요하면 AI 도우미에게 물어보세요.</p></div>
+        <div class="qa-ask-btns"><button type="button" class="ok-btn" onclick="openWechat()">위챗 상담</button><button type="button" class="ok-btn line" onclick="openConsultForm()">질문하기</button><button type="button" class="ok-btn line" onclick="openAiHelper()">AI 도우미</button></div>
       </div>
     </section>
 
@@ -41,6 +41,6 @@
       <div id="consultList"></div>
     </section>
 
-    <p class="ok-note">답변은 참고용이며 지원자격의 최종 판단은 대학이 합니다. 전화상담은 대교협 <a class="text-brand" href="tel:16001615">1600-1615</a>에서 받을 수 있습니다.</p>
+    <p class="ok-note">답변은 참고용이며 지원자격의 최종 판단은 대학이 합니다.</p>
   </div>
 </div>

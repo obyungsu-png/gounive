@@ -172,6 +172,16 @@ export const COLLECTIONS = [
       { key: 'three', label: '3년 특례', type: 'textarea', rows: 2 },
       { key: 'twelve', label: '12년 특례', type: 'textarea', rows: 2 }
     ] },
+  { id: 'ohsResults', group: '해외고 전형', label: '외국고 출신 입학 결과', file: 'src/data/overseas-high.json', key: 'results', kind: 'list',
+    title: r => r.univ, sub: r => `일반 수시 ${r.susi}명`, blank: () => ({ univ: '', total: 0, susi: 0, jeongsi: 0, special: 0, where: '' }),
+    fields: [
+      { key: 'univ', label: '대학', type: 'text' },
+      { key: 'total', label: '외국고 출신 신입생 전체', type: 'number' },
+      { key: 'susi', label: '일반 수시', type: 'number' },
+      { key: 'jeongsi', label: '정시', type: 'number' },
+      { key: 'special', label: '재외국민·외국인 전형', type: 'number' },
+      { key: 'where', label: '어느 전형으로', type: 'textarea', rows: 2 }
+    ] },
   { id: 'ohsKorean', group: '해외고 전형', label: '재외한국학교 규정', file: 'src/data/overseas-high.json', key: 'korean', kind: 'list',
     title: x => x.univ, sub: x => x.what, blank: () => ({ univ: '', what: '', url: '', source: '' }),
     fields: [
@@ -280,6 +290,9 @@ export const COLLECTIONS = [
       { key: 'name', label: '사이트 이름', type: 'text' },
       { key: 'operator', label: '운영자 이름 (푸터·개인정보처리방침)', type: 'text' },
       { key: 'contactEmail', label: '문의 이메일 (비우면 입시상담 게시판으로 안내)', type: 'text' },
+      { key: 'wechat', label: '상담용 위챗(WeChat) ID (비우면 질문하기 창이 열림)', type: 'text' },
+      { key: 'wechatName', label: '위챗에 보이는 이름', type: 'text' },
+      { key: 'wechatQr', label: '위챗 QR 이미지 주소 (비우면 QR을 숨김)', type: 'text' },
       { key: 'policyDate', label: '정책 시행일', type: 'text' },
       { key: 'dataRegion', label: '회원 데이터 저장 위치 (Supabase 지역)', type: 'text' }
     ] },
@@ -302,5 +315,5 @@ export const PAGE_FILES = [
   ['src/partials/pages/policy.html', '개인정보처리방침·이용약관'], ['src/partials/pages/login.html', '로그인·회원가입'],
   ['src/partials/layout/header.html', '상단 메뉴'], ['src/partials/layout/menu.html', '전체메뉴'], ['src/partials/layout/footer.html', '하단(푸터)'],
   ['src/partials/modals/qualification-guide.html', '자격요건 입력 가이드 (안내창)'], ['src/partials/modals/novice-guide.html', '초보자 가이드 (안내창)'],
-  ['src/partials/modals/docs-guide.html', '서류준비 가이드 (안내창)'], ['src/partials/modals/consult-form.html', '상담 신청 (안내창)']
+  ['src/partials/modals/docs-guide.html', '서류준비 가이드 (안내창)'], ['src/partials/modals/consult-form.html', '질문하기 (안내창)'], ['src/partials/modals/wechat.html', '위챗 상담 신청 (안내창)']
 ];

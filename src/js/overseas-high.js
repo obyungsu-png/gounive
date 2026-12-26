@@ -39,6 +39,8 @@ $('ohsRules').innerHTML = data.rules.map(x => `<li><strong>${escapeHtml(x.title)
 $('ohsDocs').innerHTML = data.docs.map(x => `<div><dt>${escapeHtml(x.name)}</dt><dd>${escapeHtml(x.what)}</dd></div>`).join('');
 $('ohsSteps').innerHTML = data.steps.map(x => `<li><b>${escapeHtml(x.when)}</b><span>${escapeHtml(x.what)}</span></li>`).join('');
 $('ohsGrads').innerHTML = `<table><thead><tr>${['졸업한 학교', '일반 수시', '해외고 전용 전형', '3년 특례', '12년 특례'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${data.grads.map(g => `<tr><th scope="row">${escapeHtml(g.place)}</th>${[g.susi, g.only, g.three, g.twelve].map(v => `<td>${escapeHtml(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const people = n => `${Number(n).toLocaleString('ko-KR')}명`;
+$('ohsResults').innerHTML = `<table><thead><tr>${['대학', '일반 수시', '어느 전형으로', '특례·외국인 전형'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${data.results.map(r => `<tr><th scope="row">${escapeHtml(r.univ)}</th><td>${Number(r.susi) ? `<strong class="ohs-must">${people(r.susi)}</strong>` : '0명'}</td><td>${escapeHtml(r.where)}</td><td>${people(r.special)}</td></tr>`).join('')}</tbody></table>`;
 const sourced = list => list.map(x => `<li><strong>${escapeHtml(x.univ)}</strong> ${escapeHtml(x.what)} <a class="text-brand" href="${escapeHtml(x.url)}" target="_blank" rel="noopener">${escapeHtml(x.source)}</a></li>`).join('');
 $('ohsNext').innerHTML = sourced(data.next);
 $('ohsKorean').innerHTML = sourced(data.korean);

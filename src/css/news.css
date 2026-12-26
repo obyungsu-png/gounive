@@ -228,3 +228,16 @@
 @media (max-width: 600px) { .qa-tabs button { padding: 12px 10px; font-size: 14px; } }
 .qa-count { margin: 0 0 10px; font-size: 13.5px; color: #66757c; }
 [data-demo-note]:not([hidden]) { margin: 0 0 14px; padding: 12px 14px; border-left: 3px solid #e08a3c; border-radius: 6px; background: #fff6ec; color: #7a4310; font-size: 13.5px; }
+.consult-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.wx-label { margin: 0 0 6px; font-size: 13px; color: #66757c; }
+.wx-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; padding: 16px; background: #e8f5f4; border-radius: 10px; }
+.wx-card img { width: 180px; height: 180px; border-radius: 8px; background: #fff; }
+.wx-info { flex: 1 1 180px; }
+.wx-info .wx-label { margin-bottom: 2px; }
+.wx-name { margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #333; }
+.wx-num { margin: 0 0 12px; font-size: 21px; font-weight: 700; color: #17756c; user-select: all; }
+.wx-status { min-height: 20px; margin: 8px 0; font-size: 13.5px; font-weight: 700; color: #17756c; }
+.wx-steps { margin: 0 0 14px; padding-left: 20px; font-size: 14px; line-height: 1.8; color: #444; word-break: keep-all; }
+.wx-steps li { list-style: decimal; }
+.phone-btn { width: 100%; margin-top: 12px; justify-content: center; text-align: center; }
+.menu-contact .contact-number a { color: inherit; }

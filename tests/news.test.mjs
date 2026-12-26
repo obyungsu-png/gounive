@@ -88,6 +88,22 @@ test('자주 묻는 질문: 분류와 링크, 비슷한 질문 찾기', () => {
   assert.deepEqual(findFaqs(items, ' '), []);
 });
 
+test('해외고 입학 결과: 전형별 인원의 합이 전체와 같고 안내 문장의 숫자와 맞는다', () => {
+  const { results, rows } = read('src/data/overseas-high.json');
+  results.forEach(r => {
+    assert.ok(rows.some(x => x.univ === r.univ), r.univ);
+    assert.equal(r.susi + r.jeongsi + r.special, r.total, r.univ);
+  });
+  const susi = name => results.find(r => r.univ.startsWith(name)).susi;
+  const rest = results.reduce((s, r) => s + r.susi, 0) - susi('연세') - susi('한동');
+  const page = fs.readFileSync(new URL('../src/partials/pages/overseas-high.html', import.meta.url), 'utf8');
+  const answer = read('src/data/faq.json').items.find(x => x.q.includes('실제 합격')).a;
+  [`연세대 ${susi('연세')}명`, `한동대 ${susi('한동')}명`, `${results.length - 2}개 대학은 모두 합쳐 ${rest}명`].forEach(t => {
+    assert.ok(page.includes(t), t);
+    assert.ok(answer.includes(t), t);
+  });
+});
+
 test('많이 본 뉴스: 순위 칸의 eduinfo 기사만 순서대로', () => {
   const html = '<ol><li><a href="https://eduinfo.co.kr/no/">밖</a></li></ol><section class="side-box side-popular"><ol><li><a href="https://eduinfo.co.kr/1/">첫째 &amp; <b>기사</b></a></li><li><a href="https://evil.example/">x</a></li><li><a href="https://eduinfo.co.kr/2/">둘째</a></li></ol></section>';
   assert.deepEqual(parsePopular(html), [{ title: '첫째 & 기사', link: 'https://eduinfo.co.kr/1/' }, { title: '둘째', link: 'https://eduinfo.co.kr/2/' }]);

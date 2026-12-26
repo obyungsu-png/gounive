@@ -10,6 +10,7 @@ import september from '../src/data/september-admissions.json' with { type: 'json
 import overseasHigh from '../src/data/overseas-high.json' with { type: 'json' };
 import articles from '../src/data/news-articles.json' with { type: 'json' };
 import faq from '../src/data/faq.json' with { type: 'json' };
+import site from '../src/data/site.json' with { type: 'json' };
 import plan from '../src/data/plan-2028.json' with { type: 'json' };
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
@@ -29,7 +30,7 @@ ${articles.map(a => `- [${a.title}](#/news/${a.id}): ${a.univ} · ${a.cat}`).joi
 - [해외학교 성적 입력](#/grades)
 - [특례 준비 로드맵](#/prepare/roadmap), [준비 일정](#/prepare/schedule), [서류 체크리스트](#/prepare/checklist), [용어집](#/prepare/glossary)
 - [자료실](#/library): 모집요강·공식 자료
-- [자주 묻는 질문](#/consult/faq), [입시상담](#/consult/mine): 로그인하고 질문 남기기
+- [자주 묻는 질문](#/consult/faq), [입시상담](#/consult/mine): 로그인하고 질문 남기기. 사람과 상담하려면 입시상담 화면의 상담 신청하기(위챗 ID ${site.wechat})
 - [재외교육기관](#/institutions), [귀국학생 편입학](#/return)`;
 
 const SYSTEM = `당신은 '재외국민 One Stop 서비스'의 AI 특례 도우미입니다.
@@ -53,8 +54,8 @@ ${JSON.stringify({ common: admissions.common, univs: admissions.univs, rows: adm
 ${JSON.stringify(september.rows)}
 9월에 12년 특례를 뽑는 캠퍼스 (${september.campusNote}): ${JSON.stringify(september.campuses)}
 
-아래는 해외 고등학교 졸업(예정)자가 지원할 수 있는 ${overseasHigh.year}학년도 전형입니다 (업데이트 ${overseasHigh.updated}). ${overseasHigh.note} (open: 지원 가능, closed: 지원 불가, free: 수능최저 없는 전형, need: 수능최저 있는 전형, grads: 졸업한 학교별 가능 전형, korean: 재외한국학교 규정. 빈칸은 확인하지 못한 값. forms: 학생부 대체 서식, limit는 활동마다 글자 수이고 0이면 확인하지 못함)
-${JSON.stringify({ rows: overseasHigh.rows.map(({ url, article, ...r }) => r), forms: overseasHigh.forms, grads: overseasHigh.grads, korean: overseasHigh.korean.map(({ url, ...r }) => r), faqs: overseasHigh.faqs, rules: overseasHigh.rules, next: overseasHigh.next })}
+아래는 해외 고등학교 졸업(예정)자가 지원할 수 있는 ${overseasHigh.year}학년도 전형입니다 (업데이트 ${overseasHigh.updated}). ${overseasHigh.note} (results2026: 2026년 3월에 입학한 외국 고등학교 출신 인원, 지원자 수가 없어 합격률은 알 수 없음, open: 지원 가능, closed: 지원 불가, free: 수능최저 없는 전형, need: 수능최저 있는 전형, grads: 졸업한 학교별 가능 전형, korean: 재외한국학교 규정. 빈칸은 확인하지 못한 값. forms: 학생부 대체 서식, limit는 활동마다 글자 수이고 0이면 확인하지 못함)
+${JSON.stringify({ rows: overseasHigh.rows.map(({ url, article, ...r }) => r), forms: overseasHigh.forms, results2026: overseasHigh.results, grads: overseasHigh.grads, korean: overseasHigh.korean.map(({ url, ...r }) => r), faqs: overseasHigh.faqs, rules: overseasHigh.rules, next: overseasHigh.next })}
 
 자주 묻는 질문과 답 (${faq.updated} 기준): ${JSON.stringify(faq.items.map(({ q, a }) => ({ q, a })))}
 

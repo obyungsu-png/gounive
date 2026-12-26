@@ -150,6 +150,11 @@ Supabase 값이 **없으면 데모 모드**(이 브라우저에만 저장), **�
 
 확인되지 않은 칸은 비워 두고 화면에 "모집요강 확인"으로 표시합니다. 새 학년도 자료가 나오면 JSON만 고치면 됩니다.
 
+### 입시뉴스와 9월 입학
+
+- 입시뉴스: `src/js/news-feed.js`가 재외국민교육정보(eduinfo.co.kr)의 공개 기사 목록을 브라우저에서 바로 읽어 홈 맨 위와 `#/news`에 표시합니다. 본문은 복사하지 않고 원문으로 연결합니다. 접속이 안 되면 `src/data/news-snapshot.json`에 저장해 둔 목록을 보여 줍니다.
+- 9월 입학: `src/data/september-admissions.json` (`#/september`, CMS에서 편집). `start`·`end`가 있는 확정 일정만 D-day와 홈의 '9월 입학 접수'에 나옵니다. 요강이 새로 나오면 `작년 일정` 행을 `2027 확정`으로 바꾸고 날짜를 넣으세요.
+
 ## 화면 주소
 
 각 화면은 고유 주소를 가져 새로고침·뒤로가기·링크 공유가 됩니다.
@@ -162,6 +167,7 @@ Supabase 값이 **없으면 데모 모드**(이 브라우저에만 저장), **�
 | `#/results/3year`, `#/results/12year` | 대학별 성적분석 |
 | `#/prepare/roadmap` · `factors` · `schedule` · `checklist` · `glossary` | 특례 준비 가이드 |
 | `#/grades` | 해외학교 성적 입력 |
+| `#/news` · `#/september` | 입시뉴스 · 9월 입학 |
 | `#/library` · `#/consult` | 자료실 · 상담 |
 | `#/login/signin` · `signup` · `reset` | 로그인 · 회원가입 · 비밀번호 찾기 |
 | `#/institutions/schools`, `#/institutions/centers` | 재외교육기관 |

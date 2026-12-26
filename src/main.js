@@ -23,6 +23,7 @@ import './css/docs-modal.css';
 import './css/ui.css';
 import './css/stay-calc.css';
 import './css/ai-tutor.css';
+import './css/news.css';
 import './css/utilities.css';
 import './css/responsive.css';
 
@@ -42,6 +43,8 @@ import './js/stay-calc.js';
 import './js/univ-info.js';
 import './js/cms-entry.js';
 import './js/library.js';
+import './js/news.js';
+import './js/september.js';
 import './js/search.js';
 import { openAiHelper } from './js/ai-tutor.js';
 import { switchNewsTab, newsMore } from './js/home.js';

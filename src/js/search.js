@@ -7,6 +7,8 @@ import { renderAdmTable, admRows } from './teukrye-adm.js';
 
 /* ===== 사이트 통합검색 (페이지 · 대학 · 특례전형 · 용어) ===== */
 const SEARCH_PAGES = [
+  { title: '입시뉴스', desc: '재외국민 입시 최신 기사', keys: '뉴스 소식 기사 입시뉴스 경쟁률 칼럼', run: () => openPage('newsOverlay') },
+  { title: '2027년 9월 입학', desc: '12년 특례·외국고전형 접수 일정', keys: '9월 가을 후기 입학 일정 원서접수 12년 KAIST 카이스트 항공대', run: () => openPage('sepOverlay') },
   { title: '재외국민 제도안내', desc: '3년·12년 특례 지원자격 비교', keys: '특례 자격 3년 12년 3특 12특 체류 부모 정원외 제도 지원자격 FAQ', run: () => openPage('systemOverlay') },
   { title: '해외체류기간 계산기', desc: '학생 3/4·부모 2/3 자동 판정', keys: '체류 체류기간 체류일수 계산 계산기 3/4 2/3 출입국 부모 해외체류', run: () => openPage('stayOverlay') },
   { title: '특례전형정보', desc: '대학별 특례 전형방법 비교', keys: '전형 전형정보 필답 면접 서류 경쟁률 모집단위', run: () => openPage('admOverlay') },

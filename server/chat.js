@@ -6,6 +6,7 @@
    - 공개 기능이므로 대화 길이·질문 길이·답변 길이를 제한한다 */
 import { makeClient, friendly } from './ai.js';
 import admissions from '../src/data/teukrye-admissions.json' with { type: 'json' };
+import september from '../src/data/september-admissions.json' with { type: 'json' };
 
 const DEFAULT_MODEL = 'claude-sonnet-5-5';
 export const LIMITS = { turns: 20, chars: 1500, maxTokens: 1500 };
@@ -15,6 +16,8 @@ const PAGES = `사이트 화면 주소 (답변에 링크로 안내할 때 이 �
 - [해외체류기간 계산기](#/stay): 출입국 날짜로 3년 특례 체류 요건 계산
 - [대학별 특례 정보](#/universities)
 - [특례전형정보 3년](#/admissions/3year), [특례전형정보 12년](#/admissions/12year): 대학별 모집인원·전형방법·일정
+- [9월 입학](#/september): 12년 특례·외국고전형 가을학기 접수 일정
+- [입시뉴스](#/news)
 - [대학별 성적분석](#/results)
 - [해외학교 성적 입력](#/grades)
 - [특례 준비 로드맵](#/prepare/roadmap), [준비 일정](#/prepare/schedule), [서류 체크리스트](#/prepare/checklist), [용어집](#/prepare/glossary)
@@ -36,7 +39,11 @@ const SYSTEM = `당신은 '재외국민 One Stop 서비스'의 AI 특례 도우�
 ${PAGES}
 
 사이트 데이터: ${admissions.year}학년도 대학별 재외국민 특별전형 요약 (업데이트 ${admissions.updated}). ${admissions.note}
-${JSON.stringify({ common: admissions.common, univs: admissions.univs, rows: admissions.rows })}`;
+${JSON.stringify({ common: admissions.common, univs: admissions.univs, rows: admissions.rows })}
+
+위 데이터는 3월 입학 기준입니다. 아래는 ${september.year}년 9월 입학 데이터입니다 (업데이트 ${september.updated}). ${september.note}
+상태가 '작년 일정'인 날짜는 반드시 2026년 일정이라고 밝히고, 올해 날짜로 말하지 마세요.
+${JSON.stringify(september.rows)}`;
 
 /* 요청 검사: [{ role: 'user'|'assistant', content }] 형식, 마지막은 user, 길이 제한 */
 export function cleanMessages(input) {

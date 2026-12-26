@@ -1,5 +1,6 @@
 /* ===== 대학별 특례 정보 (대학마다 3년·12년 특례 카드) — 데이터: src/data/teukrye-admissions.json ===== */
 import admissions from '../data/teukrye-admissions.json';
+import september from '../data/september-admissions.json';
 import { escapeHtml } from './ui.js';
 import { openPage } from './router.js';
 import { endpointRule } from './stay-rules.js';
@@ -24,6 +25,14 @@ function track(u, type) {
     </div>`;
 }
 
+/* 9월 입학 한 줄 안내 (자세한 내용은 #/september) */
+function sepLine(univ) {
+  const rows = september.rows.filter(r => r.univ === univ);
+  if (!rows.length) return '';
+  const text = rows.map(r => `${r.status}${r.apply ? ` · 접수 ${r.apply}` : ''}`).join(' / ');
+  return `<a class="uc-sep" href="#/september"><i class="fas fa-leaf" aria-hidden="true"></i> 9월 입학 (12년 특례): ${escapeHtml(text)} ›</a>`;
+}
+
 export function renderUnivCards() {
   const list = admissions.univs.filter(u =>
     (!query || u.univ.includes(query)) &&
@@ -40,6 +49,7 @@ export function renderUnivCards() {
         <a class="uc-home" href="${u.home}" target="_blank" rel="noopener">입학처 <i class="fas fa-external-link-alt"></i></a>
       </div>
       <div class="uc-tracks">${track(u, '3년')}${track(u, '12년')}</div>
+      ${sepLine(u.univ)}
       ${rule ? `<div class="uc-foot"><span><i class="fas fa-plane"></i> 출·입국일 산정: ${escapeHtml(rule.label.split(' (')[0])}</span>
         <button type="button" class="ok-btn line" data-js data-rule="${rule.key}">이 기준으로 체류기간 계산</button></div>` : ''}
     </article>`;

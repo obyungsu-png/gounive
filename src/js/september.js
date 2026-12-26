@@ -1,0 +1,49 @@
+/* ===== 9월(가을) 입학 — 데이터: src/data/september-admissions.json (CMS에서 편집) ===== */
+import september from '../data/september-admissions.json';
+import { escapeHtml } from './ui.js';
+import { applyState, upcoming } from './dday.js';
+import { onRouteEnter } from './router.js';
+
+const $ = id => document.getElementById(id);
+const badgeClass = s => ({ '2027 확정': 'ok', '작년 일정': 'ref' }[s] || 'none');
+const link = (url, label) => (/^https:\/\//.test(url || '') ? `<a class="uc-doc" href="${escapeHtml(url)}" target="_blank" rel="noopener">${label} <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>` : '');
+const title = r => `${r.univ}${r.round ? ` ${r.round}` : ''}`;
+
+function card(r) {
+  const st = applyState(r);
+  const line = (k, v) => (v ? `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>` : '');
+  return `
+    <article class="uc-card sep-card ${badgeClass(r.status)}">
+      <div class="uc-head">
+        <div class="univ-logo">${escapeHtml(r.univ.charAt(0))}</div>
+        <h2 class="uc-name">${escapeHtml(title(r))} <small>${escapeHtml(r.name)}</small></h2>
+        <span class="sep-badge ${badgeClass(r.status)}">${escapeHtml(r.status)}</span>
+      </div>
+      <div class="uc-track">
+        ${st ? `<div class="sep-dday ${st.state}">${st.label}</div>` : ''}
+        <dl>${line('원서접수', r.apply)}${line('서류', r.docs)}${line('발표', r.result)}${line('모집인원', r.quota)}${line('전형방법', r.method)}${line('참고', r.memo)}</dl>
+        <div class="sep-links">${link(r.url, /\.pdf$/i.test(r.url) ? '모집요강' : '입학처')}${link(r.article, '관련 기사')}<span class="sep-source">출처: ${escapeHtml(r.source)}</span></div>
+      </div>
+    </article>`;
+}
+
+function renderSeptember() {
+  const fixed = september.rows.filter(r => r.start && r.end);
+  const open = upcoming(fixed);
+  const closed = fixed.filter(r => !open.includes(r));
+  $('sepFixed').innerHTML = [...open, ...closed].map(card).join('');
+  $('sepRef').innerHTML = september.rows.filter(r => !fixed.includes(r)).map(card).join('');
+  $('sepNote').textContent = september.note;
+  $('sepUpdated').textContent = `${september.updated} 기준`;
+
+  /* 홈 오른쪽의 '다가오는 접수' */
+  $('homeDday').innerHTML = open.length
+    ? open.slice(0, 4).map(r => {
+      const st = applyState(r);
+      return `<a class="home-dday-item" href="#/september"><b>${escapeHtml(title(r))}</b><span class="sep-dday ${st.state}">${st.label}</span><small>${escapeHtml(r.apply)}</small></a>`;
+    }).join('')
+    : '<p class="home-dday-empty">지금 예정된 확정 일정이 없어요.</p>';
+}
+
+renderSeptember();
+onRouteEnter('sepOverlay', renderSeptember);

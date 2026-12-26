@@ -4,7 +4,7 @@
 import { ENDPOINT_RULES } from '../stay-rules.js';
 
 export const LINK_CHOICES = [
-  ['#/', '홈'], ['#/eligibility', '재외국민 제도안내'], ['#/stay', '해외체류기간 계산기'], ['#/universities', '대학별 특례 정보'],
+  ['#/', '홈'], ['#/news', '입시뉴스'], ['#/september', '9월 입학'], ['#/eligibility', '재외국민 제도안내'], ['#/stay', '해외체류기간 계산기'], ['#/universities', '대학별 특례 정보'],
   ['#/admissions/3year', '특례전형정보 (3년)'], ['#/admissions/12year', '특례전형정보 (12년)'], ['#/results/3year', '대학별 성적분석'],
   ['#/grades', '해외학교 성적 입력'], ['#/prepare/roadmap', '준비 로드맵'], ['#/prepare/factors', '전형요소별 준비'],
   ['#/prepare/schedule', '특례 일정'], ['#/prepare/checklist', '체크리스트'], ['#/prepare/glossary', '용어사전'],
@@ -90,6 +90,33 @@ export const COLLECTIONS = [
       { key: 'common.applySource', label: '원서접수 기간 출처', type: 'text' }
     ] },
 
+  /* ---------- 9월 입학 ---------- */
+  { id: 'sepRows', group: '9월 입학', label: '대학별 9월 입학 일정', file: 'src/data/september-admissions.json', key: 'rows', kind: 'list',
+    title: r => [r.univ, r.round, r.name].filter(Boolean).join(' · '), sub: r => [r.status, r.apply].filter(Boolean).join(' · '),
+    blank: () => ({ univ: '', name: '12년 특례', round: '', status: '2027 확정', start: '', end: '', apply: '', docs: '', result: '', quota: '', method: '', memo: '', url: '', source: '', article: '' }),
+    fields: [
+      { key: 'univ', label: '대학 (대학 목록의 이름과 같게)', type: 'text', datalist: 'univs' },
+      { key: 'name', label: '전형명', type: 'text' },
+      { key: 'round', label: '차수 (1차·2차로 나눌 때만)', type: 'text' },
+      { key: 'status', label: '상태', type: 'select', options: ['2027 확정', '작년 일정', '미발표'] },
+      { key: 'start', label: '접수 시작일 (확정일 때만)', type: 'text', hint: 'YYYY-MM-DD. D-day 계산에 사용' },
+      { key: 'end', label: '접수 마감일 (확정일 때만)', type: 'text', hint: 'YYYY-MM-DD' },
+      { key: 'apply', label: '원서접수 (화면 표시)', type: 'text' },
+      { key: 'docs', label: '서류 마감', type: 'text' },
+      { key: 'result', label: '합격자 발표', type: 'text' },
+      { key: 'quota', label: '모집인원', type: 'text' },
+      { key: 'method', label: '전형방법', type: 'text' },
+      { key: 'memo', label: '참고', type: 'textarea', rows: 2 },
+      { key: 'url', label: '모집요강 주소', type: 'url' },
+      { key: 'source', label: '출처 설명', type: 'text' },
+      { key: 'article', label: '관련 기사 주소', type: 'url' }
+    ] },
+  { id: 'sepMeta', group: '9월 입학', label: '기준일 · 안내', file: 'src/data/september-admissions.json', key: '', kind: 'object',
+    fields: [
+      { key: 'updated', label: '자료 기준일', type: 'text', hint: 'YYYY-MM-DD' },
+      { key: 'note', label: '위쪽 안내 문구', type: 'textarea', rows: 3 }
+    ] },
+
   /* ---------- 자료실 · 재외교육기관 ---------- */
   { id: 'library', group: '자료실 · 기관', label: '자료실', file: 'src/data/library.json', key: '', kind: 'list',
     title: it => it.title, sub: it => `${it.cat} · ${it.year} · ${it.org}`,
@@ -135,6 +162,7 @@ export const COLLECTIONS = [
 /* 화면(HTML) 편집 대상 */
 export const PAGE_FILES = [
   ['src/partials/home.html', '홈 화면 (배너·공지 외 나머지)'],
+  ['src/partials/pages/news.html', '입시뉴스 (틀)'], ['src/partials/pages/september.html', '9월 입학 (틀)'],
   ['src/partials/pages/eligibility.html', '재외국민 제도안내'], ['src/partials/pages/stay.html', '해외체류기간 계산기 (안내 문구)'],
   ['src/partials/pages/prepare.html', '특례 준비 가이드 (로드맵·일정·용어)'], ['src/partials/pages/return.html', '귀국학생 편입학'],
   ['src/partials/pages/institutions.html', '재외교육기관 (안내 문구)'], ['src/partials/pages/library.html', '자료실 (틀)'],

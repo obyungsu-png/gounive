@@ -186,3 +186,19 @@
   .art-table th, .art-table td { padding: 9px 10px; }
   .art-chart li { grid-template-columns: 84px minmax(0, 1fr) 80px; font-size: 13px; }
 }
+
+/* ---------- 해외고 전형 ---------- */
+.ohs-routes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ohs-route { display: flex; flex-direction: column; padding: 18px; background: #fff; border: 1px solid #e6eeee; border-radius: 12px; color: #444; text-decoration: none; word-break: keep-all; }
+.ohs-route:hover { border-color: #2db4a8; }
+.ohs-no { width: 26px; height: 26px; border-radius: 50%; background: #e8f5f4; color: #17756c; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+.ohs-route b { margin: 10px 0 6px; font-size: 16px; color: #222; }
+.ohs-route p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.6; }
+.ohs-route small { font-size: 12.5px; line-height: 1.55; color: #66757c; }
+.ohs-route em { margin-top: auto; padding-top: 12px; font-style: normal; font-size: 13px; font-weight: 700; color: #17756c; }
+#ohsCount { margin: 10px 0; }
+.ohs-faqs details { background: #fff; border: 1px solid #e6eeee; border-radius: 10px; margin-bottom: 8px; }
+.ohs-faqs summary { padding: 14px 18px; font-size: 14px; font-weight: 700; color: #333; cursor: pointer; word-break: keep-all; }
+.ohs-faqs p { margin: 0; padding: 0 18px 16px; font-size: 14px; line-height: 1.75; color: #555; word-break: keep-all; }
+@media (max-width: 1000px) { .ohs-routes { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .ohs-routes { grid-template-columns: minmax(0, 1fr); } }

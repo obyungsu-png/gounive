@@ -22,7 +22,7 @@ const UNIV_COLORS = {
   '동국대': '#a34a16', '국민대': '#24478f', '숭실대': '#17607a', '숙명여대': '#1d4a9e', '세종대': '#a3222f', '홍익대': '#273f8a',
   'KAIST': '#10489e', '한국항공대': '#1b3f75', '서울시립대': '#1d5f9b'
 };
-const CAT_COLORS = { '경쟁률': '#b84a0b', '2028 변화': '#6a3f9c', '준비·서류': '#17756c', '해외대': '#2f5d8c' };
+const CAT_COLORS = { '해외고': '#2b6a8f', '경쟁률': '#b84a0b', '2028 변화': '#6a3f9c', '준비·서류': '#17756c', '해외대': '#2f5d8c' };
 export function card(a, cls = '') {
   const [big, small] = (a.thumb || '').split('|');
   const len = big.length > 9 ? ' long' : '';

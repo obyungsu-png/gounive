@@ -1,7 +1,7 @@
 /* ===== 입시뉴스 도구: 분류 · 쪽 나누기 · 많이 본 순위 =====
    기사는 모두 src/data/news-articles.json에 있는 우리 글이다. (articles.js)
    순위만 재외국민교육정보(eduinfo.co.kr)의 '많이 본 기사'를 참고해 같은 주제의 우리 기사로 바꿔 보여 준다. */
-export const NEWS_CATS = ['전체', '9월 입학', '3년 특례', '경쟁률', '2028 변화', '준비·서류', '해외대'];
+export const NEWS_CATS = ['전체', '9월 입학', '해외고', '3년 특례', '경쟁률', '2028 변화', '준비·서류', '해외대'];
 export const PER_PAGE = 8;
 
 export const isNewsUrl = url => typeof url === 'string' && url.startsWith('https://eduinfo.co.kr/');

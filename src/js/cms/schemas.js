@@ -4,7 +4,7 @@
 import { ENDPOINT_RULES } from '../stay-rules.js';
 
 export const LINK_CHOICES = [
-  ['#/', '홈'], ['#/news', '입시뉴스'], ['#/september', '9월 입학'], ['#/plan2028', '2028 미리보기'], ['#/eligibility', '재외국민 제도안내'], ['#/stay', '해외체류기간 계산기'], ['#/universities', '대학별 특례 정보'],
+  ['#/', '홈'], ['#/news', '입시뉴스'], ['#/september', '9월 입학'], ['#/overseas-high', '해외고 전형'], ['#/plan2028', '2028 미리보기'], ['#/eligibility', '재외국민 제도안내'], ['#/stay', '해외체류기간 계산기'], ['#/universities', '대학별 특례 정보'],
   ['#/admissions/3year', '특례전형정보 (3년)'], ['#/admissions/12year', '특례전형정보 (12년)'], ['#/results/3year', '대학별 성적분석'],
   ['#/grades', '해외학교 성적 입력'], ['#/prepare/roadmap', '준비 로드맵'], ['#/prepare/factors', '전형요소별 준비'],
   ['#/prepare/schedule', '특례 일정'], ['#/prepare/checklist', '체크리스트'], ['#/prepare/glossary', '용어사전'],
@@ -133,6 +133,43 @@ export const COLLECTIONS = [
       { key: 'campusUrl', label: '지역별 목록 출처 주소', type: 'url' }
     ] },
 
+  /* ---------- 해외고 전형 ---------- */
+  { id: 'ohsRows', group: '해외고 전형', label: '대학별 해외고 지원 전형', file: 'src/data/overseas-high.json', key: 'rows', kind: 'list',
+    title: r => r.univ, sub: r => `${r.group} · ${r.csat ? '최저 ' + r.csat : ''}`,
+    blank: () => ({ univ: '', group: '수시 종합', open: '', closed: '', quota: '', method: '', csat: '', apply: '', docs: '', memo: '', url: '', source: '', article: '' }),
+    fields: [
+      { key: 'univ', label: '대학', type: 'text' },
+      { key: 'group', label: '분류', type: 'select', options: ['해외고 전용', '수시 종합', '과학기술 대학'] },
+      { key: 'open', label: '지원할 수 있는 전형', type: 'textarea', rows: 2 },
+      { key: 'closed', label: '지원할 수 없는 전형', type: 'textarea', rows: 2 },
+      { key: 'quota', label: '모집인원', type: 'text' },
+      { key: 'method', label: '전형방법', type: 'textarea', rows: 2 },
+      { key: 'csat', label: '수능최저', type: 'text' },
+      { key: 'apply', label: '원서접수', type: 'text' },
+      { key: 'docs', label: '서류 마감', type: 'text' },
+      { key: 'memo', label: '참고', type: 'textarea', rows: 2 },
+      { key: 'url', label: '모집요강 주소', type: 'url' },
+      { key: 'source', label: '출처 설명 (쪽 번호)', type: 'text' },
+      { key: 'article', label: '관련 기사 id (선택)', type: 'text' }
+    ] },
+  { id: 'ohsFaqs', group: '해외고 전형', label: '자주 묻는 질문', file: 'src/data/overseas-high.json', key: 'faqs', kind: 'list',
+    title: x => x.q, sub: x => x.a, blank: () => ({ q: '', a: '' }),
+    fields: [
+      { key: 'q', label: '질문', type: 'text' },
+      { key: 'a', label: '답변', type: 'textarea', rows: 3 }
+    ] },
+  { id: 'ohsSteps', group: '해외고 전형', label: '시기별 할 일', file: 'src/data/overseas-high.json', key: 'steps', kind: 'list',
+    title: x => x.when, sub: x => x.what, blank: () => ({ when: '', what: '' }),
+    fields: [
+      { key: 'when', label: '시기', type: 'text' },
+      { key: 'what', label: '할 일', type: 'textarea', rows: 2 }
+    ] },
+  { id: 'ohsMeta', group: '해외고 전형', label: '기준일 · 안내', file: 'src/data/overseas-high.json', key: '', kind: 'object',
+    fields: [
+      { key: 'updated', label: '자료 기준일', type: 'text', hint: 'YYYY-MM-DD' },
+      { key: 'note', label: '위쪽 안내 문구', type: 'textarea', rows: 3 }
+    ] },
+
   /* ---------- 입시뉴스 ---------- */
   { id: 'articles', group: '입시뉴스', label: '입시뉴스 기사', file: 'src/data/news-articles.json', key: '', kind: 'list',
     title: a => a.title, sub: a => `${a.cat} · ${a.univ} · ${a.status}`,
@@ -141,7 +178,7 @@ export const COLLECTIONS = [
       { key: 'id', label: '주소 이름', type: 'text', hint: '영문 소문자·숫자·- 만. 예: yonsei-2027-fall → #/news/yonsei-2027-fall' },
       { key: 'title', label: '제목', type: 'text' },
       { key: 'univ', label: '대학', type: 'text' },
-      { key: 'cat', label: '분류', type: 'select', options: ['9월 입학', '3년 특례', '경쟁률', '2028 변화', '준비·서류', '해외대'].map(c => [c, c]) },
+      { key: 'cat', label: '분류', type: 'select', options: ['9월 입학', '해외고', '3년 특례', '경쟁률', '2028 변화', '준비·서류', '해외대'].map(c => [c, c]) },
       { key: 'date', label: '자료 확인일', type: 'text', hint: 'YYYY-MM-DD' },
       { key: 'status', label: '상태', type: 'select', options: ['2027 확정', '작년 요강 기준', '일정 미발표', '2027 요강 기준', '2028 계획', '2027 최종', '2026 최종', '공통 기준'].map(c => [c, c]) },
       { key: 'lead', label: '첫 문단', type: 'textarea', rows: 3 },
@@ -217,7 +254,7 @@ export const COLLECTIONS = [
 /* 화면(HTML) 편집 대상 */
 export const PAGE_FILES = [
   ['src/partials/home.html', '홈 화면 (배너·공지 외 나머지)'],
-  ['src/partials/pages/news.html', '입시뉴스 (틀)'], ['src/partials/pages/september.html', '9월 입학 (틀)'], ['src/partials/pages/plan2028.html', '2028 미리보기 (틀)'],
+  ['src/partials/pages/news.html', '입시뉴스 (틀)'], ['src/partials/pages/september.html', '9월 입학 (틀)'], ['src/partials/pages/overseas-high.html', '해외고 전형 (틀)'], ['src/partials/pages/plan2028.html', '2028 미리보기 (틀)'],
   ['src/partials/pages/eligibility.html', '재외국민 제도안내'], ['src/partials/pages/stay.html', '해외체류기간 계산기 (안내 문구)'],
   ['src/partials/pages/prepare.html', '특례 준비 가이드 (로드맵·일정·용어)'], ['src/partials/pages/return.html', '귀국학생 편입학'],
   ['src/partials/pages/institutions.html', '재외교육기관 (안내 문구)'], ['src/partials/pages/library.html', '자료실 (틀)'],

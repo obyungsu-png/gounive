@@ -16,7 +16,7 @@ const sourceId = url => createHash('sha1').update(url).digest('hex').slice(0, 10
 /* 확인할 주소 목록 만들기 */
 export async function buildSources(gh) {
   const read = async path => { const f = await gh.getFile(path); return f ? JSON.parse(f.content) : null; };
-  const [extra, adm, lib, sep, arts] = await Promise.all([read('cms/sources.json'), read('src/data/teukrye-admissions.json'), read('src/data/library.json'), read('src/data/september-admissions.json'), read('src/data/news-articles.json')]);
+  const [extra, adm, lib, sep, arts, ohs] = await Promise.all([read('cms/sources.json'), read('src/data/teukrye-admissions.json'), read('src/data/library.json'), read('src/data/september-admissions.json'), read('src/data/news-articles.json'), read('src/data/overseas-high.json')]);
   const list = [];
   const seen = new Set();
   const add = (url, title, group) => {
@@ -27,6 +27,7 @@ export async function buildSources(gh) {
   (extra || []).forEach(s => add(s.url, s.title, s.group || '참조 사이트'));
   ((adm && adm.rows) || []).forEach(r => add(r.url, `${r.univ} ${r.type} 특례 · ${r.source || '모집요강'}`, '특례전형 모집요강'));
   ((sep && sep.rows) || []).forEach(r => add(r.url, `${r.univ} 9월 입학 · ${r.source || '모집요강'}`, '9월 입학 모집요강'));
+  ((ohs && ohs.rows) || []).forEach(r => add(r.url, `${r.univ} 해외고 전형 · ${r.source || '모집요강'}`, '해외고 전형 모집요강'));
   (arts || []).forEach(a => a.sources.forEach(x => add(x.url, x.title, '입시뉴스 기사 출처')));
   (lib || []).forEach(it => add(it.url, it.title, '자료실'));
   return list;

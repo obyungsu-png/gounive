@@ -7,6 +7,7 @@
 import { makeClient, friendly } from './ai.js';
 import admissions from '../src/data/teukrye-admissions.json' with { type: 'json' };
 import september from '../src/data/september-admissions.json' with { type: 'json' };
+import overseasHigh from '../src/data/overseas-high.json' with { type: 'json' };
 import articles from '../src/data/news-articles.json' with { type: 'json' };
 import plan from '../src/data/plan-2028.json' with { type: 'json' };
 
@@ -19,6 +20,7 @@ const PAGES = `사이트 화면 주소 (답변에 링크로 안내할 때 이 �
 - [대학별 특례 정보](#/universities)
 - [특례전형정보 3년](#/admissions/3year), [특례전형정보 12년](#/admissions/12year): 대학별 모집인원·전형방법·일정
 - [9월 입학](#/september): 12년 특례·외국고전형 가을학기 접수 일정
+- [해외고 전형](#/overseas-high): 특례가 안 되는 해외고 졸업생의 수시·전용 전형, 대학별 지원 가능 표
 - [2028학년도 미리보기](#/plan2028): 대학별 2028 전형방법, 필답고사 보는 대학, 달라지는 점
 - [입시뉴스](#/news)
 ${articles.map(a => `- [${a.title}](#/news/${a.id}): ${a.univ} · ${a.cat}`).join('\n')}
@@ -49,6 +51,9 @@ ${JSON.stringify({ common: admissions.common, univs: admissions.univs, rows: adm
 상태가 '작년 일정'인 날짜는 반드시 2026년 일정이라고 밝히고, 올해 날짜로 말하지 마세요.
 ${JSON.stringify(september.rows)}
 9월에 12년 특례를 뽑는 캠퍼스 (${september.campusNote}): ${JSON.stringify(september.campuses)}
+
+아래는 해외 고등학교 졸업(예정)자가 지원할 수 있는 ${overseasHigh.year}학년도 전형입니다 (업데이트 ${overseasHigh.updated}). ${overseasHigh.note} (open: 지원 가능, closed: 지원 불가, csat: 수능최저. 빈칸은 확인하지 못한 값)
+${JSON.stringify({ rows: overseasHigh.rows.map(({ url, article, ...r }) => r), rules: overseasHigh.rules, next: overseasHigh.next })}
 
 아래는 ${plan.year}학년도 대학별 계획입니다 (${plan.source}). ${plan.note} (three: 3년 특례, twelve: 12년 특례, fall: 9월 입학 모집, written: 3년 특례 필답고사)
 ${JSON.stringify({ schedule: plan.schedule, rows: plan.rows })}`;

@@ -1,0 +1,49 @@
+/* ===== 해외고 전형 — 데이터: src/data/overseas-high.json (CMS에서 편집) ===== */
+import data from '../data/overseas-high.json';
+import { escapeHtml } from './ui.js';
+
+const $ = id => document.getElementById(id);
+const GROUPS = ['전체', '해외고 전용', '수시 종합', '과학기술 대학'];
+const guide = r => (/^https:\/\//.test(r.url || '') ? `<a class="uc-doc" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">모집요강 <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>` : '');
+let group = '전체';
+
+function card(r) {
+  const line = (k, v) => (v ? `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>` : '');
+  return `
+    <article class="uc-card sep-card">
+      <div class="uc-head">
+        <div class="univ-logo">${escapeHtml(r.univ.charAt(0))}</div>
+        <h3 class="uc-name">${escapeHtml(r.univ)}</h3>
+        <span class="sep-badge ${r.group === '해외고 전용' ? 'ok' : 'ref'}">${escapeHtml(r.group)}</span>
+      </div>
+      <div class="uc-track">
+        <dl>${line('지원 가능', r.open)}${line('지원 불가', r.closed)}${line('모집인원', r.quota)}${line('전형방법', r.method)}${line('수능최저', r.csat)}${line('2027 접수', r.apply)}${line('서류', r.docs)}${line('참고', r.memo)}</dl>
+        <div class="sep-links">${guide(r)}${r.article ? `<a class="uc-doc" href="#/news/${escapeHtml(r.article)}">자세한 기사</a>` : ''}<span class="sep-source">출처: ${escapeHtml(r.source)}</span></div>
+      </div>
+    </article>`;
+}
+
+function drawRows() {
+  const rows = data.rows.filter(r => group === '전체' || r.group === group);
+  $('ohsFilter').innerHTML = GROUPS.map(g => `<button type="button" data-js data-group="${g}" class="${g === group ? 'active' : ''}" aria-pressed="${g === group}">${g}</button>`).join('');
+  $('ohsCount').textContent = `${rows.length}개 대학`;
+  $('ohsCompare').innerHTML = `<table><thead><tr>${['대학', '지원할 수 있는 전형', '지원할 수 없는 전형', '수능최저'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${escapeHtml(r.univ)}</th>${[r.open, r.closed, r.csat].map(v => `<td>${v ? escapeHtml(v) : '-'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  $('ohsCards').innerHTML = rows.map(card).join('');
+}
+
+$('ohsNote').textContent = data.note;
+$('ohsUpdated').textContent = `${data.updated} 기준`;
+$('ohsRoutes').innerHTML = data.routes.map((r, i) => `<a class="ohs-route" href="${escapeHtml(r.link)}"><span class="ohs-no">${i + 1}</span><b>${escapeHtml(r.name)}</b><p>${escapeHtml(r.who)}</p><small>${escapeHtml(r.how)}</small><em>${escapeHtml(r.label)} ›</em></a>`).join('');
+$('ohsRules').innerHTML = data.rules.map(x => `<li><strong>${escapeHtml(x.title)}</strong> ${escapeHtml(x.body)}</li>`).join('');
+$('ohsDocs').innerHTML = data.docs.map(x => `<div><dt>${escapeHtml(x.name)}</dt><dd>${escapeHtml(x.what)}</dd></div>`).join('');
+$('ohsSteps').innerHTML = data.steps.map(x => `<li><b>${escapeHtml(x.when)}</b><span>${escapeHtml(x.what)}</span></li>`).join('');
+$('ohsNext').innerHTML = data.next.map(x => `<li><strong>${escapeHtml(x.univ)}</strong> ${escapeHtml(x.what)} <a class="text-brand" href="${escapeHtml(x.url)}" target="_blank" rel="noopener">${escapeHtml(x.source)}</a></li>`).join('');
+$('ohsFaqs').innerHTML = data.faqs.map(x => `<details><summary>${escapeHtml(x.q)}</summary><p>${escapeHtml(x.a)}</p></details>`).join('');
+$('ohsFilter').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  group = b.dataset.group;
+  drawRows();
+  $('ohsFilter').querySelector('.active').focus();
+});
+drawRows();

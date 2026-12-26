@@ -45,6 +45,19 @@ test('9월 입학 데이터: 확정 행만 날짜가 있고 형식·주소가 �
   assert.deepEqual(upcoming(rows, '2027-03-12').map(r => r.univ + r.round), ['한국항공대학교1차', '한국항공대학교2차', '경동대학교']);
 });
 
+test('해외고 전형 데이터: 분류·출처·기사 연결이 올바름', () => {
+  const { rows, routes, rules, docs, steps, faqs, next } = read('src/data/overseas-high.json');
+  const ids = read('src/data/news-articles.json').map(a => a.id);
+  assert.equal(new Set(rows.map(r => r.univ)).size, rows.length);
+  for (const r of rows) {
+    assert.ok(['해외고 전용', '수시 종합', '과학기술 대학'].includes(r.group) && r.open && r.csat && /쪽/.test(r.source), r.univ);
+    assert.match(r.url, /^https:\/\//);
+    assert.ok(!r.article || ids.includes(r.article), r.univ + ' 기사');
+  }
+  assert.ok(routes.every(x => x.link.startsWith('#/') && (!x.link.startsWith('#/news/') || ids.includes(x.link.slice(7)))));
+  assert.ok([rules, docs, steps, faqs, next].every(l => l.length && l.every(x => Object.values(x).every(Boolean))));
+});
+
 test('많이 본 뉴스: 순위 칸의 eduinfo 기사만 순서대로', () => {
   const html = '<ol><li><a href="https://eduinfo.co.kr/no/">밖</a></li></ol><section class="side-box side-popular"><ol><li><a href="https://eduinfo.co.kr/1/">첫째 &amp; <b>기사</b></a></li><li><a href="https://evil.example/">x</a></li><li><a href="https://eduinfo.co.kr/2/">둘째</a></li></ol></section>';
   assert.deepEqual(parsePopular(html), [{ title: '첫째 & 기사', link: 'https://eduinfo.co.kr/1/' }, { title: '둘째', link: 'https://eduinfo.co.kr/2/' }]);

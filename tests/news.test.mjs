@@ -131,3 +131,15 @@ test('입시뉴스 기사: 주소 이름이 겹치지 않고 출처·본문이 �
     if (a.status === '작년 요강 기준') assert.ok(a.note, a.id + ' 주의 문구');
   }
 });
+
+test('시험 준비: 영상·표지 파일이 있고 연결된 기사가 실제로 있음', () => {
+  const { sites } = read('src/data/study-sites.json');
+  const ids = new Set(read('src/data/news-articles.json').map(a => a.id));
+  for (const s of sites) {
+    assert.match(s.url, /^https:\/\//, s.id);
+    for (const f of [s.video, s.poster].filter(Boolean)) assert.ok(fs.existsSync(new URL('../public' + f, import.meta.url)), f);
+    assert.equal(!s.video, !s.poster, s.id);
+    const news = s.moreLink.match(/^#\/news\/(.+)$/);
+    if (news) assert.ok(ids.has(news[1]), s.moreLink);
+  }
+});

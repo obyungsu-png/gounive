@@ -1,0 +1,9 @@
+{
+  "note": "시험마다 어디에 쓰는지 먼저 확인하고, 필요한 시험만 준비하세요. 받는 시험은 대학마다 다르니 지원할 대학의 모집요강을 꼭 확인하세요.",
+  "sites": [
+    {"id":"sat","name":"SAT","head":"12년 특례 서류평가에 내는 대표 시험","points":"1600점 만점, 시험 시간은 2시간 14분입니다\n다음 해외 시험은 2027년 3월 6일, 점수는 3월 19일에 나옵니다\n일반 수시 학생부종합전형에서는 받지 않는 대학이 많습니다","more":"SAT 일정과 대학별 마감 기사","moreLink":"#/news/sat-2027","site":"AllMyExam-SAT","url":"https://sat.allmyexam.com","video":"/ads/sat.mp4","poster":"/ads/sat.jpg","length":"53초"},
+    {"id":"toefl","name":"TOEFL","head":"9월 입학과 특례 서류에 쓰는 영어 시험","points":"2026년 1월 21일부터 1~6점 체계로 바뀌었습니다\n작년 9월 입학에서 서울대는 80점(새 점수 4.0) 이상을 요구했습니다\nKAIST 외국고전형은 어학 성적을 받지 않습니다","more":"바뀐 TOEFL 점수 기사","moreLink":"#/news/toefl-2026-change","site":"AllMyExam-TOEFL","url":"https://toefl.allmyexam.com","video":"/ads/toefl.mp4","poster":"/ads/toefl.jpg","length":"39초"},
+    {"id":"ap","name":"AP · IB · A-level","head":"고교 과정과 함께 평가받는 과목 시험","points":"2027년 AP 시험은 5월 3~7일과 10~14일입니다\n5월 1일 SAT와 바로 이어지니 준비 기간을 나누세요\n서강대처럼 교육과정과 이어진 공식 성적만 받는 대학이 있습니다","more":"12년 특례 전형요소 보기","moreLink":"#/prepare/factors","site":"AllMyExam AP","url":"https://createlandingpage-ten.vercel.app","video":"","poster":"","length":""},
+    {"id":"hsk","name":"HSK","head":"중국에서 공부하는 학생의 중국어 시험","points":"중국어 실력을 확인하는 시험입니다. 필수로 내는 시험은 아닙니다\n공인어학 성적을 받는 대학과 받지 않는 대학이 나뉩니다\nKAIST 외국고전형과 학생부 대체 서식에는 쓸 수 없습니다","more":"대체 서식에 쓸 수 있는 활동 기사","moreLink":"#/news/record-substitute","site":"AllMyExam-HSK","url":"https://hsk.allmyexam.com","video":"/ads/hsk.mp4","poster":"/ads/hsk.jpg","length":"57초"}
+  ]
+}

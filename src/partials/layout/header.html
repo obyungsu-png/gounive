@@ -43,7 +43,11 @@
       </div></div>
     </div>
     <div class="nav-tab">
-      <button type="button" class="nav-tab-btn" onclick="openProgram(0)"><i class="fas fa-route" aria-hidden="true"></i>특례준비</button>
+      <button type="button" class="nav-tab-btn" onclick="toggleNavTab(this)" aria-haspopup="true" aria-expanded="false"><i class="fas fa-route" aria-hidden="true"></i>특례준비<i class="fas fa-chevron-down chev" aria-hidden="true"></i></button>
+      <div class="nav-dropdown"><div class="nav-dropdown-inner">
+        <button type="button" onclick="openProgram(0)"><i class="fas fa-route" aria-hidden="true"></i>준비 가이드</button>
+        <button type="button" onclick="openPage('studyOverlay')"><i class="fas fa-pencil-alt" aria-hidden="true"></i>시험 준비</button>
+      </div></div>
     </div>
     <div class="nav-tab">
       <button type="button" class="nav-tab-btn" onclick="openPage('dataOverlay')"><i class="fas fa-database" aria-hidden="true"></i>자료실</button>

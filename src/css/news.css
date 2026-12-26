@@ -241,3 +241,22 @@
 .wx-steps li { list-style: decimal; }
 .phone-btn { width: 100%; margin-top: 12px; justify-content: center; text-align: center; }
 .menu-contact .contact-number a { color: inherit; }
+/* 시험 준비 */
+.st-list { display: grid; gap: 18px; margin: 18px 0; }
+.st-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 20px; background: #fff; border: 1px solid #e3e9eb; border-radius: 14px; }
+.st-card.no-video { grid-template-columns: minmax(0, 1fr); }
+.st-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #0f2f2c; }
+.st-video span { display: block; margin-top: 6px; font-size: 12px; color: #66757c; }
+.st-body h2 { margin: 0 0 4px; font-size: 21px; color: #222; }
+.st-head { margin: 0 0 10px; font-size: 14.5px; font-weight: 700; color: #17756c; word-break: keep-all; }
+.st-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.st-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; padding: 18px 20px; background: #fff; border: 1px solid #e3e9eb; border-radius: 12px; color: #444; text-decoration: none; }
+.st-strip:hover { border-color: #2db4a8; }
+.st-strip-text { flex: 1 1 220px; font-size: 13.5px; word-break: keep-all; }
+.st-strip-text b { display: block; margin-bottom: 2px; font-size: 16px; color: #222; }
+.st-strip-tags { display: flex; gap: 6px; }
+.st-strip-tags i { padding: 5px 11px; font-size: 12.5px; font-style: normal; font-weight: 700; color: #17756c; background: #e8f5f4; border-radius: 14px; }
+.st-strip-go { font-size: 13.5px; font-weight: 700; color: #17756c; }
+@media (max-width: 760px) { .st-card { grid-template-columns: minmax(0, 1fr); padding: 16px; } }
+/* 탭이 종 아이콘과 겹치지 않게 (1280px 안팎) */
+@media (min-width: 1181px) and (max-width: 1400px) { .nav-tab-btn { padding: 11px 11px; font-size: 15px; gap: 7px; } }

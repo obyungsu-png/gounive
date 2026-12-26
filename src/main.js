@@ -49,6 +49,7 @@ import './js/articles.js';
 import './js/news.js';
 import './js/september.js';
 import './js/overseas-high.js';
+import './js/study.js';
 import './js/plan-2028.js';
 import './js/search.js';
 import { openAiHelper } from './js/ai-tutor.js';

@@ -194,7 +194,7 @@ test('AI 제안: 키 없으면 안내, 있으면 Claude 요청 형식 확인', a
 test('CMS 저장 형식: 모든 데이터 파일이 내용 그대로 다시 읽힘', async () => {
   const { formatJson } = await import('../src/js/cms/format.js');
   const fs = await import('node:fs');
-  const files = ['home', 'teukrye-admissions', 'september-admissions', 'overseas-high', 'plan-2028', 'news-articles', 'library', 'institutions', 'site'].map(n => `src/data/${n}.json`).concat('cms/sources.json');
+  const files = ['home', 'teukrye-admissions', 'september-admissions', 'overseas-high', 'study-sites', 'plan-2028', 'news-articles', 'library', 'institutions', 'site'].map(n => `src/data/${n}.json`).concat('cms/sources.json');
   for (const f of files) {
     const data = JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
     const out = formatJson(data);

@@ -23,6 +23,7 @@ const PAGES = `사이트 화면 주소 (답변에 링크로 안내할 때 이 �
 - [특례전형정보 3년](#/admissions/3year), [특례전형정보 12년](#/admissions/12year): 대학별 모집인원·전형방법·일정
 - [9월 입학](#/september): 12년 특례·외국고전형 가을학기 접수 일정
 - [해외고 전형](#/overseas-high): 특례가 안 되는 해외고 졸업생의 수시·전용 전형, 대학별 지원 가능 표
+- [시험 준비](#/study): SAT·TOEFL·AP·HSK가 입시에 쓰이는 곳과 연습 사이트(운영자가 만든 AllMyExam)
 - [2028학년도 미리보기](#/plan2028): 대학별 2028 전형방법, 필답고사 보는 대학, 달라지는 점
 - [입시뉴스](#/news)
 ${articles.map(a => `- [${a.title}](#/news/${a.id}): ${a.univ} · ${a.cat}`).join('\n')}

@@ -4,7 +4,7 @@
 import { ENDPOINT_RULES } from '../stay-rules.js';
 
 export const LINK_CHOICES = [
-  ['#/', '홈'], ['#/news', '입시뉴스'], ['#/september', '9월 입학'], ['#/overseas-high', '해외고 전형'], ['#/plan2028', '2028 미리보기'], ['#/eligibility', '재외국민 제도안내'], ['#/stay', '해외체류기간 계산기'], ['#/universities', '대학별 특례 정보'],
+  ['#/', '홈'], ['#/news', '입시뉴스'], ['#/september', '9월 입학'], ['#/overseas-high', '해외고 전형'], ['#/study', '시험 준비'], ['#/plan2028', '2028 미리보기'], ['#/eligibility', '재외국민 제도안내'], ['#/stay', '해외체류기간 계산기'], ['#/universities', '대학별 특례 정보'],
   ['#/admissions/3year', '특례전형정보 (3년)'], ['#/admissions/12year', '특례전형정보 (12년)'], ['#/results/3year', '대학별 성적분석'],
   ['#/grades', '해외학교 성적 입력'], ['#/prepare/roadmap', '준비 로드맵'], ['#/prepare/factors', '전형요소별 준비'],
   ['#/prepare/schedule', '특례 일정'], ['#/prepare/checklist', '체크리스트'], ['#/prepare/glossary', '용어사전'],
@@ -285,6 +285,15 @@ export const COLLECTIONS = [
       { key: 'label', label: '링크 글자 (선택)', type: 'text' }
     ] },
   /* ---------- 사이트 · 참조 사이트 ---------- */
+  { id: 'studySites', group: '시험 준비', label: '시험별 사이트 · 영상', file: 'src/data/study-sites.json', key: 'sites', kind: 'list',
+    title: s => s.name, sub: s => s.url,
+    blank: () => ({ id: '', name: '', head: '', points: '', more: '', moreLink: '#/news', site: '', url: '', video: '', poster: '', length: '' }),
+    fields: [
+      { key: 'id', label: '영문 id (예: sat)', type: 'text' }, { key: 'name', label: '시험 이름', type: 'text' }, { key: 'head', label: '한 줄 설명', type: 'text' },
+      { key: 'points', label: '알아 둘 점 (한 줄에 하나)', type: 'textarea' }, { key: 'more', label: '관련 화면 단추 이름', type: 'text' }, { key: 'moreLink', label: '관련 화면', type: 'link' },
+      { key: 'site', label: '연결할 사이트 이름', type: 'text' }, { key: 'url', label: '연결할 사이트 주소', type: 'url' },
+      { key: 'video', label: '영상 주소 (비우면 영상 없음)', type: 'text' }, { key: 'poster', label: '영상 표지 주소', type: 'text' }, { key: 'length', label: '영상 길이', type: 'text' }
+    ] },
   { id: 'site', group: '사이트 설정', label: '사이트 · 운영자 정보', file: 'src/data/site.json', key: '', kind: 'object',
     fields: [
       { key: 'name', label: '사이트 이름', type: 'text' },
@@ -305,7 +314,7 @@ export const COLLECTIONS = [
 /* 화면(HTML) 편집 대상 */
 export const PAGE_FILES = [
   ['src/partials/home.html', '홈 화면 (배너·공지 외 나머지)'],
-  ['src/partials/pages/news.html', '입시뉴스 (틀)'], ['src/partials/pages/september.html', '9월 입학 (틀)'], ['src/partials/pages/overseas-high.html', '해외고 전형 (틀)'], ['src/partials/pages/plan2028.html', '2028 미리보기 (틀)'],
+  ['src/partials/pages/news.html', '입시뉴스 (틀)'], ['src/partials/pages/september.html', '9월 입학 (틀)'], ['src/partials/pages/overseas-high.html', '해외고 전형 (틀)'], ['src/partials/pages/study.html', '시험 준비 (틀)'], ['src/partials/pages/plan2028.html', '2028 미리보기 (틀)'],
   ['src/partials/pages/eligibility.html', '재외국민 제도안내'], ['src/partials/pages/stay.html', '해외체류기간 계산기 (안내 문구)'],
   ['src/partials/pages/prepare.html', '특례 준비 가이드 (로드맵·일정·용어)'], ['src/partials/pages/return.html', '귀국학생 편입학'],
   ['src/partials/pages/institutions.html', '재외교육기관 (안내 문구)'], ['src/partials/pages/library.html', '자료실 (틀)'],

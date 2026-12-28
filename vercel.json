@@ -11,5 +11,8 @@
   },
   "git": {
     "deploymentEnabled": { "**": false, "main": true }
-  }
+  },
+  "headers": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "school.sinaview.com" }], "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
 }
